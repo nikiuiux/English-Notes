@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796954240';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796954284';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .th{flex:none;padding-top:max(14px,env(safe-area-inset-top));max-width:430px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 8px 4px 16px}
 .th p{margin:0;font-weight:600;font-size:15px}
 .deck{flex:1;min-height:0;position:relative;overflow:visible;touch-action:none;max-width:430px;width:100%;margin:0 auto;padding:34px 12px 0}
-.slide{position:absolute;inset:34px 12px 4px;display:flex;transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;touch-action:none;user-select:none;will-change:transform;backface-visibility:hidden;-webkit-user-select:none}
+.slide{position:absolute;inset:34px 12px max(16px,env(safe-area-inset-bottom));display:flex;transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;touch-action:none;user-select:none;will-change:transform;backface-visibility:hidden;-webkit-user-select:none}
 .slide.drag{transition:none;cursor:grabbing}
 .slide .card{box-shadow:0 -1px 0 #ffffff0d,0 10px 30px #0006}
 .slide .card{max-height:none}
@@ -123,7 +123,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 <section id="train" class="hide">
   <div class="th"><p>Meet the words — you'll need them soon!</p><button class="ib" id="exit" aria-label="Exit"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="deck" id="deck"></div>
-  <div class="grade" id="grade"><button id="no">STILL LEARNING</button><button class="yes" id="yes">I KNOW IT</button></div>
 </section>
 
 </div>
@@ -253,7 +252,6 @@ function layout(){
     if(k<0)return;
     el.style.zIndex=100-k;el.style.opacity=k>2?0:1;el.style.pointerEvents=k?'none':'auto';
     el.style.transform=`translateY(${-14*k}px) scale(${1-.05*k})`;});
-  $('#grade').classList.toggle('hide',pos>=set.length);
 }
 function startTrain(){
   const due=dueList();practice=!due.length;
@@ -286,8 +284,6 @@ function fly(ok,dx){
   pos++;if(pos>=set.length&&!$('[data-end]'))doneSlide();
   layout();setTimeout(()=>{el.remove();busy=false},350);
 }
-$('#yes').addEventListener('click',()=>fly(true));
-$('#no').addEventListener('click',()=>fly(false));
 {let d=null;
  $('#deck').addEventListener('pointerdown',e=>{
    if(e.target.closest('button')||busy)return;const el=e.target.closest('.slide[data-i]');if(!el||+el.dataset.i!==pos)return;
