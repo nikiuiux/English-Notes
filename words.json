@@ -1,0 +1,187 @@
+[
+ {
+  "id": "above",
+  "word": "above",
+  "ru": "над, выше",
+  "tags": [
+   "demo"
+  ],
+  "senses": [
+   {
+    "level": "A1",
+    "pos": "preposition",
+    "def": "at or to a higher place or position than something/somebody",
+    "ex": [
+     "The water came above our knees",
+     "We were flying above the clouds"
+    ]
+   },
+   {
+    "level": "B1",
+    "pos": "preposition",
+    "def": "greater in number, level or age",
+    "ex": [
+     "increases of 5% and above",
+     "children aged 12 and above"
+    ]
+   },
+   {
+    "level": "C2",
+    "pos": "idioms",
+    "def": "too good or important for something",
+    "ex": [
+     "No one is above suspicion in this matter"
+    ]
+   }
+  ],
+  "uk": "əˈbʌv",
+  "us": "əˈbʌv"
+ },
+ {
+  "id": "blood-pressure",
+  "word": "blood pressure",
+  "ru": "кровяное давление",
+  "tags": [
+   "demo",
+   "health"
+  ],
+  "senses": [
+   {
+    "level": "B1",
+    "pos": "noun",
+    "def": "the pressure at which your heart sends the blood around your body",
+    "ex": [
+     "She has high blood pressure"
+    ]
+   }
+  ],
+  "uk": "ˈblʌd ˌpreʃ.ər",
+  "us": "ˈblʌd ˌpreʃ.ɚ"
+ },
+ {
+  "id": "exercise",
+  "word": "exercise",
+  "ru": "физическая нагрузка, упражнение",
+  "tags": [
+   "demo",
+   "sport"
+  ],
+  "senses": [
+   {
+    "level": "A2",
+    "pos": "noun",
+    "def": "physical activity done to stay healthy",
+    "ex": [
+     "I try to get some exercise every day"
+    ]
+   }
+  ],
+  "uk": "ˈek.sə.saɪz",
+  "us": "ˈek.sɚ.saɪz"
+ },
+ {
+  "id": "take-something-up",
+  "word": "to take something up",
+  "ru": "заняться чем-то (начать)",
+  "tags": [
+   "demo",
+   "sport"
+  ],
+  "senses": [
+   {
+    "level": "B2",
+    "pos": "phrasal verb",
+    "def": "to begin to do something",
+    "ex": [
+     "She took up running last year"
+    ]
+   }
+  ],
+  "uk": "teɪk ˈsʌm.θɪŋ ʌp",
+  "us": "teɪk ˈsʌm.θɪŋ ʌp"
+ },
+ {
+  "id": "medication",
+  "word": "medication",
+  "ru": "лекарство",
+  "tags": [
+   "demo",
+   "health"
+  ],
+  "senses": [
+   {
+    "level": "B2",
+    "pos": "noun",
+    "def": "medicine or drugs taken to improve an illness",
+    "ex": [
+     "Are you on any medication?"
+    ]
+   }
+  ],
+  "uk": "ˌmed.ɪˈkeɪ.ʃən",
+  "us": "ˌmed.əˈkeɪ.ʃən"
+ },
+ {
+  "id": "morale",
+  "word": "morale",
+  "ru": "боевой дух, настрой",
+  "tags": [
+   "demo",
+   "work"
+  ],
+  "senses": [
+   {
+    "level": "C1",
+    "pos": "noun",
+    "def": "confidence and satisfaction",
+    "ex": [
+     "Team morale is high after the launch"
+    ]
+   }
+  ],
+  "uk": "məˈrɑːl",
+  "us": "məˈræl"
+ },
+ {
+  "id": "keep-fit",
+  "word": "to keep fit",
+  "ru": "поддерживать форму",
+  "tags": [
+   "demo",
+   "sport"
+  ],
+  "senses": [
+   {
+    "level": "B1",
+    "pos": "phrase",
+    "def": "to stay healthy and strong by exercising",
+    "ex": [
+     "I go swimming to keep fit"
+    ]
+   }
+  ],
+  "uk": "kiːp fɪt",
+  "us": "kiːp fɪt"
+ },
+ {
+  "id": "squash",
+  "word": "squash",
+  "ru": "сквош",
+  "tags": [
+   "demo",
+   "sport"
+  ],
+  "senses": [
+   {
+    "level": "B1",
+    "pos": "noun",
+    "def": "a sport that involves hitting a ball against a wall",
+    "ex": [
+     "Do you want a game of squash after work?"
+    ]
+   }
+  ],
+  "uk": "skwɒʃ",
+  "us": "skwɑːʃ"
+ }
+]

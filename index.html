@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Notes</title>
+<meta name="claude:search" content="A personal English vocabulary app in a dark mobile style. You browse your own word list with tags and levels, open a word to see its transcription, meanings and examples and listen to it, and review a daily set of flashcards with spaced repetition. Similar to a flashcard or Anki-style vocabulary trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm personal study tool, the designer's own dark mobile UI
+   IDEA: a pocket notebook of words that brings back the right ones each day
+   PICTURE: the word list itself; daily cards stack that scrolls sideways
+   COLOUR and TYPE: Neutral 800 ground, Neutral 600 chips, Primary 600 accent; Manrope + JetBrains Mono for tags
+   LAYOUT: one 430px column, centred on wide screens */
+:root{color-scheme:dark;--bg:#17171A;--card:#1E1E22;--chip:#2A2A31;--line:#26262C;--btn:#2A2A31;--ink:#fff;--soft:#B3B3BA;--mute:#8D8D94;--dim:#626269;--pri:#6A72F0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;background:var(--chip);color:var(--soft);font:13px "JetBrains Mono",monospace;white-space:nowrap}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.ib svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;padding:28px 16px 12px}
+.top h1{margin:0;font-size:38px;line-height:1.05;font-weight:500;letter-spacing:-.5px}
+.search{margin:0 16px 10px;display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:10px;padding:0 12px;height:44px}
+.search input{flex:1;background:none;border:0;color:#fff;font:16px Manrope,sans-serif;outline:none}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{height:36px;padding:0 12px;flex:none;text-transform:uppercase;font-size:13px}
+.filters .chip[aria-pressed=true]{background:var(--pri);color:#fff}
+.list{padding-bottom:120px}
+.w{display:block;width:100%;text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.w b{display:block;font-size:17px;font-weight:600}
+.w .d{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.state{padding:40px 24px;color:var(--mute);text-align:center}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:10px;z-index:5;width:min(398px,calc(100% - 32px))}
+.go{flex:1;height:52px;border-radius:14px;background:#fff;color:#111;font-weight:700;font-size:14px;letter-spacing:.4px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 30px #0008}
+.go[disabled]{background:var(--chip);color:var(--mute);box-shadow:none;cursor:default}
+.go .n{background:var(--pri);color:#fff;border-radius:999px;padding:1px 9px;font-size:13px}
+</style>
+<section id="vocab">
+  <div class="top"><h1>Vocabulary</h1><span class="mono" id="count" style="color:var(--dim);font-size:13px"></span></div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8D8D94" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search words" autocomplete="off"></label>
+  <div class="filters" id="filters"></div>
+  <div class="list" id="list"><div class="state" id="loading">Loading your words…</div></div>
+  <div class="dock"><button class="go" id="start" disabled>REVIEW TODAY <span class="n" id="due">0</span></button></div>
+</section>
+
+<style>
+#detail{padding-bottom:40px}
+.back{margin:8px 4px 0}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 8px}
+.dh h2{margin:0;font-size:24px;font-weight:600}
+.ph{display:flex;align-items:center;gap:14px;padding:4px 12px}
+.ph .ib{background:var(--card);width:52px;height:52px}
+.ph span{color:var(--dim);font-size:16px}
+.ru{margin:12px 16px 0;color:var(--soft)}
+.sense{padding:22px 14px 4px;border-bottom:1px solid var(--line)}
+.sense p{margin:10px 0 12px;font-size:16px}
+.ex{display:grid;grid-template-columns:106px 1fr;gap:6px 0;color:var(--mute);font-size:15px;padding-bottom:16px}
+.ex em{font-style:normal;color:var(--dim);font-weight:600}
+.ex div{color:var(--soft);opacity:.85}
+.lab{font:12px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.5px;text-transform:uppercase;margin:0 0 8px}
+.blk{padding:22px 14px;border-bottom:1px solid var(--line)}
+.src{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px}
+.src b{display:block;font-weight:600}.src small{color:var(--mute)}
+.prog{display:flex;gap:4px;margin-bottom:14px}.prog i{flex:1;height:3px;border-radius:2px;background:var(--chip)}.prog i.on{background:var(--pri)}
+.wide{width:100%;height:50px;border-radius:12px;background:var(--card);font-weight:700;font-size:13px;letter-spacing:.4px}
+.del{color:#ff8a8a}
+.confirm{display:flex;gap:8px;margin-top:8px}
+</style>
+<section id="detail" class="hide"></section>
+
+<style>
+#train{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
+.th{max-width:430px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 8px 4px 16px}
+.th p{margin:0;font-weight:600;font-size:15px}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:430px;width:100%;margin:0 auto}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:12px 12px 0;display:flex}
+.card{flex:1;background:var(--card);border-radius:18px;display:flex;flex-direction:column;align-items:center;padding:12px 12px 14px;max-height:640px}
+.pic{width:100%;aspect-ratio:1.1;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#2A2A31,#1b1b20);display:grid;place-items:center;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .ltr{font:500 120px/1 "JetBrains Mono",monospace;color:#ffffff10;text-transform:lowercase}
+.pic small{position:absolute;bottom:10px;left:12px;font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.card h3{margin:22px 0 2px;font-size:24px;font-weight:600;text-align:center}
+.card .ipa{color:var(--dim);font-size:15px}
+.card .def{color:var(--soft);font-size:15px;text-align:center;margin:8px 8px 0;max-width:340px}
+.card .tr{color:var(--pri);font-size:15px;margin-top:6px;min-height:22px;text-align:center}
+.acts{display:flex;gap:16px;margin-top:auto;padding-top:18px}
+.acts .ib{background:var(--btn);width:54px;height:54px}
+.acts .ib[aria-pressed=true] svg{fill:#fff}
+.pg{color:var(--dim);font:13px "JetBrains Mono",monospace;margin-top:14px}
+.grade{max-width:430px;width:100%;margin:0 auto;display:flex;gap:10px;padding:12px 12px 22px}
+.grade button{flex:1;height:52px;border-radius:14px;font-weight:700;font-size:13px;letter-spacing:.4px;background:var(--card)}
+.grade .yes{background:#fff;color:#111}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+.done h3{margin:0;font-size:28px;font-weight:600}.done p{margin:0;color:var(--mute)}
+</style>
+<section id="train" class="hide">
+  <div class="th"><p>Meet the words — you'll need them soon!</p><button class="ib" id="exit" aria-label="Exit"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="deck" id="deck"></div>
+  <div class="grade" id="grade"><button id="no">STILL LEARNING</button><button class="yes" id="yes">I KNOW IT</button></div>
+</section>
+
+</div>
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d)};
+const STEPS=[0,1,3,7,14,30,60];
+const ic={
+ spk:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+ tr:'<svg viewBox="0 0 24 24"><path d="M3 5h8M7 3v2M5 5c0 3 2 5 5 6M10 5c0 3-2 5-6 7M13 21l4-9 4 9M14.5 18h5"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+const TAGC={jurisprudence:['#3a2846','#e8b8ff'],low:['#232d4a','#a9c1ff'],novels:['#3D3B28','#FFEB95'],nature:['#3D3B28','#FFEB95'],biology:['#263325','#CAEAB9'],health:['#263325','#CAEAB9'],sport:['#232d4a','#a9c1ff'],work:['#3a2846','#e8b8ff'],demo:['#2A2A31','#626269']};
+const PAL=[['#263325','#CAEAB9'],['#3D3B28','#FFEB95'],['#232d4a','#a9c1ff'],['#3a2846','#e8b8ff'],['#3a2a26','#ffc3a8']];
+const POS=/^(noun|verb|adjective|adverb|preposition|idioms?|phrasal verb|phrase|conjunction|pronoun)$/i;
+const tagChip=t=>{if(/^[ABC][12]$/.test(t)||POS.test(t))return `<span class="chip">${esc(t)}</span>`;let c=TAGC[t];if(!c){let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;c=PAL[h%PAL.length]}return `<span class="chip" style="background:${c[0]};color:${c[1]}">${esc(t)}</span>`};
+
+/* ---------- local storage: progress, favourites, dictionary cache ---------- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let prog=load('en-notes-progress',{});
+let dict=load('en-notes-dict',{});
+let pics=load('en-notes-pics',{});
+
+let base=[],words=[],filter='all',query='';
+const merge=()=>{words=base.map(w=>Object.assign({stage:0,due:today(),fav:false},w,prog[w.id]||{}))};
+
+/* ---------- dictionary (Free Dictionary API) ---------- */
+async function lookup(w){
+  if(dict[w.id])return dict[w.id];
+  const q=w.lookup||w.word.replace(/^to /,'').replace(/ something| somebody/g,'').trim();
+  try{
+    const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(q));
+    if(!r.ok)throw 0;
+    const j=await r.json();const ph=j.flatMap(e=>e.phonetics||[]);
+    const pick=re=>ph.find(p=>p.audio&&re.test(p.audio))||{};
+    const uk=pick(/-uk\.mp3$/),us=pick(/-us\.mp3$/),any=ph.find(p=>p.text)||{};
+    const res={uk:(uk.text||'').replace(/\//g,''),us:(us.text||any.text||'').replace(/\//g,''),ukA:uk.audio||'',usA:us.audio||(ph.find(p=>p.audio)||{}).audio||''};
+    dict[w.id]=res;store('en-notes-dict',dict);return res;
+  }catch(e){return {}}
+}
+async function picture(w){
+  if(w.img)return w.img;
+  if(pics[w.id]!==undefined)return pics[w.id];
+  try{
+    const r=await fetch('https://api.openverse.org/v1/images/?page_size=1&mature=false&q='+encodeURIComponent(w.imgq||w.word.replace(/^to /,'')));
+    const j=await r.json();const u=(j.results&&j.results[0]&&(j.results[0].thumbnail||j.results[0].url))||'';
+    pics[w.id]=u;store('en-notes-pics',pics);return u;
+  }catch(e){return ''}
+}
+let audio=null;
+function speak(text,lang){
+  try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.9;
+  const v=ss.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith(u.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}
+}
+async function say(w,accent){
+  const d=await lookup(w);
+  const url=accent==='uk'?(d.ukA||''):(accent==='us'?(d.usA||''):(d.usA||d.ukA||''));
+  if(url&&!w.word.includes(' ')){try{if(audio)audio.pause();audio=new Audio(url);await audio.play();return}catch(e){}}
+  speak(w.word,accent==='uk'?'en-GB':'en-US');
+}
+try{speechSynthesis.getVoices()}catch(e){}
+const ipa=(w,d,a)=>(d&&d[a])||w[a]||(a==='us'?(d&&d.uk)||w.uk:(d&&d.us)||w.us)||'';
+
+/* ---------- vocabulary ---------- */
+const sorted=()=>words.slice().sort((a,b)=>a.word.localeCompare(b.word));
+const dueList=()=>words.filter(w=>w.due<=today()).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,20);
+const shortDef=w=>(w.senses&&w.senses[0]&&w.senses[0].def)||w.ru||'';
+const allChips=w=>{const s=w.senses&&w.senses[0]||{};return [s.level,s.pos,...(w.tags||[])].filter(Boolean)};
+function renderList(){
+  $('#count').textContent=words.length?words.length+' words':'';
+  const tags=[...new Set(words.flatMap(w=>w.tags||[]))].sort();
+  $('#filters').innerHTML=['all','favourites',...tags].map(t=>`<button class="chip" aria-pressed="${t===filter}" data-f="${esc(t)}">${esc(t)}</button>`).join('');
+  const q=query.trim().toLowerCase();
+  const rows=sorted().filter(w=>(filter==='all'||(filter==='favourites'?w.fav:(w.tags||[]).includes(filter)))&&(!q||w.word.toLowerCase().includes(q)||(w.ru||'').toLowerCase().includes(q)));
+  $('#list').innerHTML=rows.length?rows.map(w=>`<button class="w" data-id="${esc(w.id)}"><b>${esc(w.word)}</b><div class="d">${esc(shortDef(w))}</div><div class="chips">${allChips(w).map(tagChip).join('')}</div></button>`).join('')
+    :`<div class="state">${words.length?'Nothing matches.':'Your vocabulary is empty. Send your word list to Claude in the chat and the cards will appear here.'}</div>`;
+  const n=dueList().length;$('#due').textContent=n;$('#start').disabled=!n;
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderList()});
+$('#q').addEventListener('input',e=>{query=e.target.value;renderList()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openWord(b.dataset.id)});
+
+/* ---------- word page ---------- */
+let curId=null;
+function openWord(id){
+  const w=words.find(x=>x.id===id);if(!w)return;curId=id;
+  const st=w.stage||0,d=dict[w.id];
+  $('#detail').innerHTML=`
+  <button class="ib back" id="back" aria-label="Back">${ic.back}</button>
+  <div class="dh"><h2>${esc(w.word)}</h2><button class="ib" id="fav" aria-label="Favourite" aria-pressed="${!!w.fav}">${w.fav?ic.heart.replace('<path','<path fill="#fff"'):ic.heart}</button></div>
+  <div class="ph"><button class="ib" data-say="uk" aria-label="Listen UK">${ic.spk}</button><span>UK /${esc(ipa(w,d,'uk'))}/</span></div>
+  <div class="ph"><button class="ib" data-say="us" aria-label="Listen US">${ic.spk}</button><span>US /${esc(ipa(w,d,'us'))}/</span></div>
+  ${w.ru?`<div class="ru">${esc(w.ru)}</div>`:''}
+  ${(w.senses||[]).map(s=>`<div class="sense"><div class="chips">${[s.level,s.pos].filter(Boolean).map(tagChip).join('')}</div><p>${esc(s.def)}</p>${(s.ex||[]).length?`<div class="ex"><em>example</em>${s.ex.map((x,i)=>(i?'<span></span>':'')+`<div>${esc(x)}</div>`).join('')}</div>`:''}</div>`).join('')}
+  <div class="blk"><div class="lab">Tags</div><div class="chips">${(w.tags||[]).map(tagChip).join('')||'<span style="color:var(--dim)">No tags</span>'}</div></div>
+  ${w.source?`<div class="blk"><div class="lab">Source</div><div class="src"><div><b>${esc(w.source)}</b>${w.note?`<small>${esc(w.note)}</small>`:''}</div></div></div>`:''}
+  <div class="blk"><div class="lab">Learning progress</div><div class="prog">${STEPS.slice(1).map((_,i)=>`<i class="${i<st?'on':''}"></i>`).join('')}</div>
+  <div class="lab" style="text-transform:none">${st?'Next review '+esc(w.due):'New word, in today’s set'}</div>
+  <button class="wide" id="reset">RESET PROGRESS</button></div>`;
+  $('#vocab').classList.add('hide');$('#detail').classList.remove('hide');scrollTo(0,0);
+  if(!d)lookup(w).then(r=>{if(curId===id&&r.us!==undefined)openWord(id)});
+}
+function closeWord(){curId=null;$('#detail').classList.add('hide');$('#vocab').classList.remove('hide');renderList()}
+$('#detail').addEventListener('click',e=>{
+  const w=words.find(x=>x.id===curId);if(!w)return;
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='back')closeWord();
+  else if(t.dataset.say)say(w,t.dataset.say);
+  else if(t.id==='fav')save(w.id,{fav:!w.fav});
+  else if(t.id==='reset')save(w.id,{stage:0,due:today()});
+});
+
+/* ---------- daily cards ---------- */
+let set=[],pos=0;
+function startTrain(){
+  set=dueList().map(w=>w.id);if(!set.length)return;pos=0;
+  $('#deck').innerHTML=set.map((id,i)=>slide(id,i)).join('');
+  $('#grade').classList.remove('hide');
+  $('#train').classList.remove('hide');$('#deck').scrollLeft=0;document.body.style.overflow='hidden';
+  set.forEach((id,i)=>{const w=words.find(x=>x.id===id);
+    picture(w).then(u=>{if(!/^https:\/\//.test(u))return;const p=$('#deck').children[i]&&$('#deck').children[i].querySelector('.pic');if(!p)return;const im=new Image();im.alt='';im.onload=()=>{p.innerHTML='';p.appendChild(im)};im.src=u});
+    lookup(w).then(d=>{const el=$('#deck').children[i]&&$('#deck').children[i].querySelector('.ipa');if(el)el.textContent='/'+ipa(w,d,'us')+'/'});
+  });
+}
+function slide(id,i){
+  const w=words.find(x=>x.id===id)||{word:''};
+  return `<div class="slide" data-i="${i}"><div class="card">
+   <div class="pic"><span class="ltr">${esc(w.word.charAt(0))}</span><small>no picture yet</small></div>
+   <h3>${esc(w.word)}</h3><div class="ipa">/${esc(ipa(w,dict[w.id],'us'))}/</div>
+   <div class="def">${esc(shortDef(w))}</div><div class="tr" data-tr></div>
+   <div class="acts"><button class="ib" data-a="fav" aria-label="Favourite" aria-pressed="${!!w.fav}">${ic.heart}</button><button class="ib" data-a="say" aria-label="Listen">${ic.spk}</button><button class="ib" data-a="tr" aria-label="Translate">${ic.tr}</button></div>
+   <div class="pg">${i+1} / ${set.length}</div></div></div>`;
+}
+function doneSlide(){
+  $('#deck').insertAdjacentHTML('beforeend',`<div class="slide" data-end><div class="done"><h3>That's all for today</h3><p>${set.length} words reviewed. New reviews are scheduled automatically.</p><button class="wide" style="max-width:300px;margin-top:12px" id="gotit">GOT IT</button></div></div>`);
+}
+function goTo(i){const s=$('#deck').children[i];if(s)s.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+function grade(ok){
+  const id=set[pos];const w=words.find(x=>x.id===id);if(!w)return;
+  const st=ok?Math.min((w.stage||0)+1,STEPS.length-1):0;
+  save(id,{stage:st,due:addDays(ok?STEPS[st]:1)});
+  if(pos===set.length-1){if(!$('[data-end]'))doneSlide();$('#grade').classList.add('hide');goTo(set.length)}
+  else goTo(pos+1);
+}
+$('#yes').addEventListener('click',()=>grade(true));
+$('#no').addEventListener('click',()=>grade(false));
+$('#deck').addEventListener('scroll',()=>{const d=$('#deck');pos=Math.round(d.scrollLeft/d.clientWidth);$('#grade').classList.toggle('hide',pos>=set.length)},{passive:true});
+$('#deck').addEventListener('click',e=>{
+  if(e.target.id==='gotit'){closeTrain();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const i=+b.closest('.slide').dataset.i;const w=words.find(x=>x.id===set[i]);if(!w)return;
+  if(b.dataset.a==='say')say(w);
+  if(b.dataset.a==='tr'){const t=b.closest('.card').querySelector('[data-tr]');t.textContent=t.textContent?'':(w.ru||'no translation yet')}
+  if(b.dataset.a==='fav'){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);save(w.id,{fav:v})}
+});
+function closeTrain(){$('#train').classList.add('hide');document.body.style.overflow='';renderList()}
+$('#exit').addEventListener('click',closeTrain);
+$('#start').addEventListener('click',startTrain);
+document.addEventListener('keydown',e=>{if($('#train').classList.contains('hide'))return;if(e.key==='ArrowRight')goTo(pos+1);if(e.key==='ArrowLeft')goTo(pos-1);if(e.key==='Escape')closeTrain()});
+
+/* ---------- data ---------- */
+function save(id,patch){
+  prog[id]=Object.assign({},prog[id],patch);store('en-notes-progress',prog);
+  const w=words.find(x=>x.id===id);if(w)Object.assign(w,patch);
+  if(curId===id)openWord(id);
+}
+fetch('words.json?v='+Date.now()).then(r=>r.json()).then(j=>{base=j;merge();renderList()})
+ .catch(()=>{$('#list').innerHTML='<div class="state">Could not load words. Reopen the page.</div>'});
+}
+</script>
+</body>
+</html>
