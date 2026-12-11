@@ -35,7 +35,8 @@
    }
   ],
   "uk": "əˈbʌv",
-  "us": "əˈbʌv"
+  "us": "əˈbʌv",
+  "imgq": "airplane above clouds"
  },
  {
   "id": "blood-pressure",
@@ -56,7 +57,8 @@
    }
   ],
   "uk": "ˈblʌd ˌpreʃ.ər",
-  "us": "ˈblʌd ˌpreʃ.ɚ"
+  "us": "ˈblʌd ˌpreʃ.ɚ",
+  "imgq": "blood pressure monitor"
  },
  {
   "id": "exercise",
@@ -77,7 +79,8 @@
    }
   ],
   "uk": "ˈek.sə.saɪz",
-  "us": "ˈek.sɚ.saɪz"
+  "us": "ˈek.sɚ.saɪz",
+  "imgq": "woman gym workout"
  },
  {
   "id": "take-something-up",
@@ -98,7 +101,8 @@
    }
   ],
   "uk": "teɪk ˈsʌm.θɪŋ ʌp",
-  "us": "teɪk ˈsʌm.θɪŋ ʌp"
+  "us": "teɪk ˈsʌm.θɪŋ ʌp",
+  "imgq": "learning new hobby"
  },
  {
   "id": "medication",
@@ -119,7 +123,8 @@
    }
   ],
   "uk": "ˌmed.ɪˈkeɪ.ʃən",
-  "us": "ˌmed.əˈkeɪ.ʃən"
+  "us": "ˌmed.əˈkeɪ.ʃən",
+  "imgq": "pills medicine"
  },
  {
   "id": "morale",
@@ -140,7 +145,8 @@
    }
   ],
   "uk": "məˈrɑːl",
-  "us": "məˈræl"
+  "us": "məˈræl",
+  "imgq": "happy team celebrating"
  },
  {
   "id": "keep-fit",
@@ -161,7 +167,8 @@
    }
   ],
   "uk": "kiːp fɪt",
-  "us": "kiːp fɪt"
+  "us": "kiːp fɪt",
+  "imgq": "push ups workout"
  },
  {
   "id": "squash",
@@ -182,6 +189,7 @@
    }
   ],
   "uk": "skwɒʃ",
-  "us": "skwɑːʃ"
+  "us": "skwɑːʃ",
+  "imgq": "squash court players"
  }
 ]

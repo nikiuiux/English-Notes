@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796954284';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796954796';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -99,6 +99,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .badge{position:absolute;top:22px;padding:6px 12px;border-radius:8px;font:700 13px Manrope,sans-serif;letter-spacing:.4px;opacity:0;pointer-events:none}
 .badge.k{right:22px;background:#CAEAB9;color:#1b2a17}.badge.l{left:22px;background:#FFEB95;color:#2d2a12}
 .pic img{pointer-events:none}
+.faces{width:100%;flex:1;min-height:0;position:relative;perspective:1200px}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.face.back{transform:rotateY(180deg);justify-content:center;text-align:center;padding:0 4cqw}
+.faces.flip .front{transform:rotateY(-180deg)}.faces.flip .back{transform:rotateY(0)}
+.back h3{margin:0 0 3cqw}
+.ru2{font-size:5.4cqw;color:#fff;font-weight:500}
+.ex2{margin-top:5cqw;color:var(--soft);font-size:3.9cqw;font-style:italic}
+.credit2{position:absolute;bottom:2cqw;left:0;right:0;color:var(--dim);font-size:2.9cqw}
+.credit2 a{color:var(--soft);text-decoration:none}
 .slide{justify-content:center;align-items:center;container-type:size}
 .card{flex:none;width:min(100cqw,calc(100cqh * 405 / 578));aspect-ratio:405/578;background:var(--card);border-radius:4.4cqw;display:flex;flex-direction:column;align-items:center;padding:3cqw 3cqw 3.4cqw;overflow:hidden;container-type:inline-size}
 .pic{width:100%;flex:none;aspect-ratio:1.2;border-radius:2.6cqw;overflow:hidden;background:linear-gradient(150deg,#2A2A31,#1b1b20);display:grid;place-items:center;position:relative}
@@ -112,7 +121,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .acts{display:flex;gap:4cqw;margin-top:auto}
 .acts .ib{background:var(--btn);width:13.3cqw;height:13.3cqw;border-radius:3cqw}
 .acts .ib svg{width:5.4cqw;height:5.4cqw}
-.acts .ib[aria-pressed=true] svg{fill:#fff}
+.acts .ib[data-a=fav][aria-pressed=true] svg{fill:#fff}
+.acts .ib[data-a=tr][aria-pressed=true]{background:var(--pri)}
 .pg{color:var(--dim);font:3.2cqw "JetBrains Mono",monospace;margin-top:3cqw}
 .grade{max-width:430px;width:100%;margin:0 auto;display:flex;gap:10px;padding:12px 12px max(14px,env(safe-area-inset-bottom));flex:none}
 .grade button{flex:1;height:52px;border-radius:14px;font-weight:700;font-size:13px;letter-spacing:.4px;background:var(--card)}
@@ -172,14 +182,21 @@ async function lookup(w){
     dict[w.id]=res;store('en-notes-dict',dict);return res;
   }catch(e){return {}}
 }
+const UNSPLASH='fMWKkG1vSPoFJSs5I7FKO6uMmc4Lv0jQ9kj-C7oPP3w';
+let pics2=load('en-notes-unsplash',{});
 async function picture(w){
-  if(w.img)return w.img;
-  return '';
+  if(w.img)return {u:w.img};
+  const q=w.imgq||w.word.replace(/^to /,'').replace(/ something| somebody/g,'');
+  const key=w.id+'|'+q;
+  if(pics2[key])return pics2[key];
   try{
-    const r=await fetch('https://api.openverse.org/v1/images/?page_size=1&mature=false&q='+encodeURIComponent(w.imgq||w.word.replace(/^to /,'')));
-    const j=await r.json();const u=(j.results&&j.results[0]&&(j.results[0].thumbnail||j.results[0].url))||'';
-    pics[w.id]=u;store('en-notes-pics',pics);return u;
-  }catch(e){return ''}
+    const r=await fetch('https://api.unsplash.com/search/photos?per_page=1&content_filter=high&orientation=squarish&query='+encodeURIComponent(q),{headers:{Authorization:'Client-ID '+UNSPLASH}});
+    if(!r.ok)return {};
+    const j=await r.json();const p=j.results&&j.results[0];if(!p)return {};
+    const ref='?utm_source=english_notes&utm_medium=referral';
+    const res={u:p.urls.small,a:p.user.name,l:p.user.links.html+ref};
+    pics2[key]=res;store('en-notes-unsplash',pics2);return res;
+  }catch(e){return {}}
 }
 let audio=null;
 function speak(text,lang){
@@ -259,16 +276,22 @@ function startTrain(){
   $('#deck').innerHTML=set.map((id,i)=>slide(id,i)).join('');
   $('#train').classList.remove('hide');document.body.style.overflow='hidden';layout();
   set.forEach((id,i)=>{const w=words.find(x=>x.id===id);const el=()=>$('#deck').querySelector(`.slide[data-i="${i}"]`);
-    picture(w).then(u=>{if(!/^https:\/\//.test(u))return;const p=el()&&el().querySelector('.pic');if(!p)return;const im=new Image();im.alt='';im.draggable=false;im.onload=()=>{p.innerHTML='';p.appendChild(im)};im.src=u});
+    picture(w).then(r=>{if(!r||!/^https:\/\//.test(r.u||''))return;const p=el()&&el().querySelector('.pic');if(!p)return;const im=new Image();im.alt='';im.draggable=false;
+      im.onload=()=>{p.innerHTML='';p.appendChild(im);const c=el()&&el().querySelector('.credit2');if(c&&r.a&&/^https:\/\//.test(r.l)){c.innerHTML='Photo: <a target="_blank" rel="noopener"></a> on <a target="_blank" rel="noopener" href="https://unsplash.com/?utm_source=english_notes&utm_medium=referral">Unsplash</a>';const a=c.querySelector('a');a.href=r.l;a.textContent=r.a}};im.src=r.u});
     lookup(w).then(d=>{const x=el()&&el().querySelector('.ipa');if(x)x.textContent='/'+ipa(w,d,'us')+'/'});
   });
 }
 function slide(id,i){
   const w=words.find(x=>x.id===id)||{word:''};
   return `<div class="slide" data-i="${i}"><div class="card">
-   <div class="pic"><span class="ltr">${esc(w.word.charAt(0))}</span><small>no picture yet</small></div>
-   <h3>${esc(w.word)}</h3><div class="ipa">/${esc(ipa(w,dict[w.id],'us'))}/</div>
-   <div class="def">${esc(shortDef(w))}</div><div class="tr" data-tr></div>
+   <div class="faces">
+    <div class="face front"><div class="pic"><span class="ltr">${esc(w.word.charAt(0))}</span></div>
+     <h3>${esc(w.word)}</h3><div class="ipa">/${esc(ipa(w,dict[w.id],'us'))}/</div>
+     <div class="def">${esc(shortDef(w))}</div></div>
+    <div class="face back"><h3>${esc(w.word)}</h3><div class="ru2">${esc(w.ru||'no translation yet')}</div>
+     ${((w.senses||[])[0]||{}).ex&&w.senses[0].ex[0]?`<div class="ex2">${esc(w.senses[0].ex[0])}</div>`:''}
+     <div class="credit2"></div></div>
+   </div>
    <div class="acts"><button class="ib" data-a="fav" aria-label="Favourite" aria-pressed="${!!w.fav}">${ic.heart}</button><button class="ib" data-a="say" aria-label="Listen">${ic.spk}</button><button class="ib" data-a="tr" aria-label="Translate">${ic.tr}</button></div>
    <div class="pg">${i+1} / ${set.length}</div></div><span class="badge k">I KNOW IT</span><span class="badge l">STILL LEARNING</span></div>`;
 }
@@ -286,7 +309,7 @@ function fly(ok,dx){
 }
 {let d=null;
  $('#deck').addEventListener('pointerdown',e=>{
-   if(e.target.closest('button')||busy)return;const el=e.target.closest('.slide[data-i]');if(!el||+el.dataset.i!==pos)return;
+   if(e.target.closest('button,a')||busy)return;const el=e.target.closest('.slide[data-i]');if(!el||+el.dataset.i!==pos)return;
    d={el,x:e.clientX,y:e.clientY,t:performance.now(),dx:0,on:false,id:e.pointerId};
  });
  let raf=0;
@@ -313,7 +336,7 @@ $('#deck').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const i=+b.closest('.slide').dataset.i;const w=words.find(x=>x.id===set[i]);if(!w)return;
   if(b.dataset.a==='say')say(w);
-  if(b.dataset.a==='tr'){const t=b.closest('.card').querySelector('[data-tr]');t.textContent=t.textContent?'':(w.ru||'no translation yet')}
+  if(b.dataset.a==='tr'){const f=b.closest('.card').querySelector('.faces');f.classList.toggle('flip');b.setAttribute('aria-pressed',f.classList.contains('flip'))}
   if(b.dataset.a==='fav'){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);save(w.id,{fav:v})}
 });
 function closeTrain(){$('#train').classList.add('hide');document.body.style.overflow='';renderList()}
