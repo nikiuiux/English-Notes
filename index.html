@@ -95,19 +95,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .badge{position:absolute;top:22px;padding:6px 12px;border-radius:8px;font:700 13px Manrope,sans-serif;letter-spacing:.4px;opacity:0;pointer-events:none}
 .badge.k{right:22px;background:#CAEAB9;color:#1b2a17}.badge.l{left:22px;background:#FFEB95;color:#2d2a12}
 .pic img{pointer-events:none}
-.card{flex:1;height:100%;background:var(--card);border-radius:18px;display:flex;flex-direction:column;align-items:center;padding:12px 12px 12px;overflow:hidden}
-.pic{width:100%;flex:1 1 0;min-height:90px;max-height:62%;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#2A2A31,#1b1b20);display:grid;place-items:center;position:relative}
+.slide{justify-content:center;align-items:center;container-type:size}
+.card{flex:none;width:min(100cqw,calc(100cqh * 405 / 578));aspect-ratio:405/578;background:var(--card);border-radius:4.4cqw;display:flex;flex-direction:column;align-items:center;padding:3cqw 3cqw 3.4cqw;overflow:hidden;container-type:inline-size}
+.pic{width:100%;flex:none;aspect-ratio:1.2;border-radius:2.6cqw;overflow:hidden;background:linear-gradient(150deg,#2A2A31,#1b1b20);display:grid;place-items:center;position:relative}
 .pic img{width:100%;height:100%;object-fit:cover}
-.pic .ltr{font:500 120px/1 "JetBrains Mono",monospace;color:#ffffff10;text-transform:lowercase}
-.pic small{position:absolute;bottom:10px;left:12px;font:11px "JetBrains Mono",monospace;color:var(--dim)}
-.card h3{margin:16px 0 2px;font-size:24px;font-weight:600;text-align:center}
-.card .ipa{color:var(--dim);font-size:15px}
-.card .def{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none;color:var(--soft);font-size:15px;text-align:center;margin:8px 8px 0;max-width:340px}
-.card .tr{color:var(--pri);font-size:15px;margin-top:6px;min-height:22px;text-align:center}
-.acts{display:flex;gap:16px;margin-top:auto;padding-top:12px;flex:none}
-.acts .ib{background:var(--btn);width:54px;height:54px}
+.pic .ltr{font:500 30cqw/1 "JetBrains Mono",monospace;color:#ffffff10;text-transform:lowercase}
+.pic small{position:absolute;bottom:2.5cqw;left:3cqw;font:2.8cqw "JetBrains Mono",monospace;color:var(--dim)}
+.card h3{margin:4.5cqw 0 .5cqw;font-size:6cqw;line-height:1.2;font-weight:600;text-align:center}
+.card .ipa{color:var(--dim);font-size:3.7cqw}
+.card .def{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft);font-size:3.7cqw;line-height:1.4;text-align:center;margin:2cqw 2cqw 0}
+.card .tr{color:var(--pri);font-size:3.7cqw;margin-top:1.2cqw;min-height:5cqw;text-align:center}
+.acts{display:flex;gap:4cqw;margin-top:auto}
+.acts .ib{background:var(--btn);width:13.3cqw;height:13.3cqw;border-radius:3cqw}
+.acts .ib svg{width:5.4cqw;height:5.4cqw}
 .acts .ib[aria-pressed=true] svg{fill:#fff}
-.pg{color:var(--dim);font:13px "JetBrains Mono",monospace;margin-top:10px;flex:none}
+.pg{color:var(--dim);font:3.2cqw "JetBrains Mono",monospace;margin-top:3cqw}
 .grade{max-width:430px;width:100%;margin:0 auto;display:flex;gap:10px;padding:12px 12px max(14px,env(safe-area-inset-bottom));flex:none}
 .grade button{flex:1;height:52px;border-radius:14px;font-weight:700;font-size:13px;letter-spacing:.4px;background:var(--card)}
 .grade .yes{background:#fff;color:#111}
