@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796954955';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796955012';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -208,14 +208,18 @@ async function picture(w){
 }
 let audio=null;
 function speak(text,lang){
-  try{const ss=speechSynthesis;ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.9;
+  try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.9;
   const v=ss.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith(u.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}
 }
-async function say(w,accent){
-  const d=await lookup(w);
-  const url=accent==='uk'?(d.ukA||''):(accent==='us'?(d.usA||''):(d.usA||d.ukA||''));
-  if(url&&!w.word.includes(' ')){try{if(audio)audio.pause();audio=new Audio(url);await audio.play();return}catch(e){}}
-  speak(w.word,accent==='uk'?'en-GB':'en-US');
+/* must start sound inside the tap itself: iPhone blocks audio started after a network wait */
+function say(w,accent){
+  const d=dict[w.id];const lang=accent==='uk'?'en-GB':'en-US';
+  const url=d?(accent==='uk'?d.ukA:accent==='us'?d.usA:(d.usA||d.ukA)):'';
+  if(!d)lookup(w);
+  if(url&&!w.word.includes(' ')){
+    try{if(audio)audio.pause();audio=new Audio(url);const p=audio.play();if(p&&p.catch)p.catch(()=>speak(w.word,lang));return}catch(e){}
+  }
+  speak(w.word,lang);
 }
 try{speechSynthesis.getVoices()}catch(e){}
 const ipa=(w,d,a)=>(d&&d[a])||w[a]||(a==='us'?(d&&d.uk)||w.uk:(d&&d.us)||w.us)||'';
