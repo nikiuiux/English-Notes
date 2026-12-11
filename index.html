@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English Notes</title>
 <meta name="claude:search" content="A personal English vocabulary app in a dark mobile style. You browse your own word list with tags and levels, open a word to see its transcription, meanings and examples and listen to it, and review a daily set of flashcards with spaced repetition. Similar to a flashcard or Anki-style vocabulary trainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,31 +84,31 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 <section id="detail" class="hide"></section>
 
 <style>
-#train{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
-.th{max-width:430px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 8px 4px 16px}
+#train{position:fixed;inset:0;height:100dvh;overflow:hidden;overscroll-behavior:none;background:var(--bg);z-index:10;display:flex;flex-direction:column}
+.th{flex:none;padding-top:max(14px,env(safe-area-inset-top));max-width:430px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 8px 4px 16px}
 .th p{margin:0;font-weight:600;font-size:15px}
-.deck{flex:1;position:relative;max-width:430px;width:100%;margin:0 auto;padding:34px 12px 0}
-.slide{position:absolute;inset:34px 12px 0;display:flex;transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck{flex:1;min-height:0;position:relative;overflow:visible;touch-action:none;max-width:430px;width:100%;margin:0 auto;padding:34px 12px 0}
+.slide{position:absolute;inset:34px 12px 4px;display:flex;transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;touch-action:none;user-select:none;will-change:transform;backface-visibility:hidden;-webkit-user-select:none}
 .slide.drag{transition:none;cursor:grabbing}
 .slide .card{box-shadow:0 -1px 0 #ffffff0d,0 10px 30px #0006}
 .slide .card{max-height:none}
 .badge{position:absolute;top:22px;padding:6px 12px;border-radius:8px;font:700 13px Manrope,sans-serif;letter-spacing:.4px;opacity:0;pointer-events:none}
 .badge.k{right:22px;background:#CAEAB9;color:#1b2a17}.badge.l{left:22px;background:#FFEB95;color:#2d2a12}
 .pic img{pointer-events:none}
-.card{flex:1;background:var(--card);border-radius:18px;display:flex;flex-direction:column;align-items:center;padding:12px 12px 14px;max-height:640px}
-.pic{width:100%;aspect-ratio:1.1;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#2A2A31,#1b1b20);display:grid;place-items:center;position:relative}
+.card{flex:1;height:100%;background:var(--card);border-radius:18px;display:flex;flex-direction:column;align-items:center;padding:12px 12px 12px;overflow:hidden}
+.pic{width:100%;flex:1 1 0;min-height:90px;max-height:62%;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#2A2A31,#1b1b20);display:grid;place-items:center;position:relative}
 .pic img{width:100%;height:100%;object-fit:cover}
 .pic .ltr{font:500 120px/1 "JetBrains Mono",monospace;color:#ffffff10;text-transform:lowercase}
 .pic small{position:absolute;bottom:10px;left:12px;font:11px "JetBrains Mono",monospace;color:var(--dim)}
-.card h3{margin:22px 0 2px;font-size:24px;font-weight:600;text-align:center}
+.card h3{margin:16px 0 2px;font-size:24px;font-weight:600;text-align:center}
 .card .ipa{color:var(--dim);font-size:15px}
-.card .def{color:var(--soft);font-size:15px;text-align:center;margin:8px 8px 0;max-width:340px}
+.card .def{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none;color:var(--soft);font-size:15px;text-align:center;margin:8px 8px 0;max-width:340px}
 .card .tr{color:var(--pri);font-size:15px;margin-top:6px;min-height:22px;text-align:center}
-.acts{display:flex;gap:16px;margin-top:auto;padding-top:18px}
+.acts{display:flex;gap:16px;margin-top:auto;padding-top:12px;flex:none}
 .acts .ib{background:var(--btn);width:54px;height:54px}
 .acts .ib[aria-pressed=true] svg{fill:#fff}
-.pg{color:var(--dim);font:13px "JetBrains Mono",monospace;margin-top:14px}
-.grade{max-width:430px;width:100%;margin:0 auto;display:flex;gap:10px;padding:12px 12px 22px}
+.pg{color:var(--dim);font:13px "JetBrains Mono",monospace;margin-top:10px;flex:none}
+.grade{max-width:430px;width:100%;margin:0 auto;display:flex;gap:10px;padding:12px 12px max(14px,env(safe-area-inset-bottom));flex:none}
 .grade button{flex:1;height:52px;border-radius:14px;font-weight:700;font-size:13px;letter-spacing:.4px;background:var(--card)}
 .grade .yes{background:#fff;color:#111}
 .done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
@@ -169,7 +169,7 @@ async function lookup(w){
 }
 async function picture(w){
   if(w.img)return w.img;
-  if(pics[w.id]!==undefined)return pics[w.id];
+  return '';
   try{
     const r=await fetch('https://api.openverse.org/v1/images/?page_size=1&mature=false&q='+encodeURIComponent(w.imgq||w.word.replace(/^to /,'')));
     const j=await r.json();const u=(j.results&&j.results[0]&&(j.results[0].thumbnail||j.results[0].url))||'';
@@ -286,11 +286,15 @@ $('#no').addEventListener('click',()=>fly(false));
    if(e.target.closest('button')||busy)return;const el=e.target.closest('.slide[data-i]');if(!el||+el.dataset.i!==pos)return;
    d={el,x:e.clientX,y:e.clientY,t:performance.now(),dx:0,on:false,id:e.pointerId};
  });
+ let raf=0;
  addEventListener('pointermove',e=>{
    if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
-   if(!d.on){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}d.on=true;d.el.classList.add('drag');try{d.el.setPointerCapture(d.id)}catch(_){}}
-   d.dx=dx;d.el.style.transform=`translate(${dx}px,${dy*.15}px) rotate(${dx/18}deg)`;
-   const a=Math.min(Math.abs(dx)/90,1);d.el.querySelector('.badge.k').style.opacity=dx>0?a:0;d.el.querySelector('.badge.l').style.opacity=dx<0?a:0;
+   if(!d.on){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dy)>Math.abs(dx)*1.5){d=null;return}d.on=true;d.x0=dx;d.el.classList.add('drag');try{d.el.setPointerCapture(d.id)}catch(_){}}
+   d.dx=dx-d.x0;d.t2=performance.now();
+   if(raf)return;
+   raf=requestAnimationFrame(()=>{raf=0;if(!d)return;const x=d.dx;
+     d.el.style.transform=`translate3d(${x}px,0,0) rotate(${x/22}deg)`;
+     const a=Math.min(Math.abs(x)/90,1);d.el.querySelector('.badge.k').style.opacity=x>0?a:0;d.el.querySelector('.badge.l').style.opacity=x<0?a:0;});
  });
  const end=e=>{
    if(!d||e.pointerId!==d.id)return;const g=d;d=null;if(!g.on)return;
