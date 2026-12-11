@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796955334';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796955423';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -226,7 +226,7 @@ const ipa=(w,d,a)=>(d&&d[a])||w[a]||(a==='us'?(d&&d.uk)||w.uk:(d&&d.us)||w.us)||
 
 /* ---------- vocabulary ---------- */
 const sorted=()=>words.slice().sort((a,b)=>a.word.localeCompare(b.word));
-const dueList=()=>words.filter(w=>w.due<=today()).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,20);
+const dueList=()=>words.filter(w=>w.due<=today()).sort((a,b)=>a.due.localeCompare(b.due));
 const shortDef=w=>(w.senses&&w.senses[0]&&w.senses[0].def)||w.ru||'';
 const allChips=w=>{const s=w.senses&&w.senses[0]||{};return [s.level,s.pos,...(w.tags||[])].filter(Boolean)};
 function renderList(){
@@ -274,23 +274,22 @@ $('#detail').addEventListener('click',e=>{
 });
 
 /* ---------- daily cards ---------- */
-let set=[],pos=0,busy=false,practice=false,lastDrag=0;
+let set=[],pos=0,busy=false,practice=false,lastDrag=0,loaded={};
 const slides=()=>[...$('#deck').querySelectorAll('.slide[data-i]')];
 function layout(){
   slides().forEach(el=>{const k=+el.dataset.i-pos;
     if(k<0)return;
     el.style.zIndex=100-k;el.style.opacity=k>2?0:1;el.style.pointerEvents=k?'none':'auto';
     el.style.transform=`translateY(${-14*k}px) scale(${1-.05*k})`;});
+  /* load pictures and dictionary data only for the cards near the top: keeps within the Unsplash hourly limit */
+  for(let i=pos;i<Math.min(pos+3,set.length);i++){if(loaded[i])continue;loaded[i]=1;const w=words.find(x=>x.id===set[i]);if(!w)continue;showPic(w,i);
+    lookup(w).then(d=>{const x=$('#deck').querySelector(`.slide[data-i="${i}"] .ipa`);if(x)x.textContent='/'+ipa(w,d,'us')+'/'})}
 }
 function startTrain(){
   const due=dueList();practice=!due.length;
-  set=(practice?words.slice().sort(()=>Math.random()-.5):due).map(w=>w.id);if(!set.length)return;pos=0;busy=false;
+  loaded={};set=(practice?words.slice().sort(()=>Math.random()-.5):due).map(w=>w.id);if(!set.length)return;pos=0;busy=false;
   $('#deck').innerHTML=set.map((id,i)=>slide(id,i)).join('');
   $('#train').classList.remove('hide');document.body.style.overflow='hidden';layout();
-  set.forEach((id,i)=>{const w=words.find(x=>x.id===id);const el=()=>$('#deck').querySelector(`.slide[data-i="${i}"]`);
-    showPic(w,i);
-    lookup(w).then(d=>{const x=el()&&el().querySelector('.ipa');if(x)x.textContent='/'+ipa(w,d,'us')+'/'});
-  });
 }
 function showPic(w,i){
   const el=$('#deck').querySelector(`.slide[data-i="${i}"]`);
