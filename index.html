@@ -87,9 +87,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 #train{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
 .th{max-width:430px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 8px 4px 16px}
 .th p{margin:0;font-weight:600;font-size:15px}
-.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:430px;width:100%;margin:0 auto}
-.deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;padding:12px 12px 0;display:flex}
+.deck{flex:1;position:relative;max-width:430px;width:100%;margin:0 auto;padding:34px 12px 0}
+.slide{position:absolute;inset:34px 12px 0;display:flex;transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slide.drag{transition:none;cursor:grabbing}
+.slide .card{box-shadow:0 -1px 0 #ffffff0d,0 10px 30px #0006}
+.slide .card{max-height:none}
+.badge{position:absolute;top:22px;padding:6px 12px;border-radius:8px;font:700 13px Manrope,sans-serif;letter-spacing:.4px;opacity:0;pointer-events:none}
+.badge.k{right:22px;background:#CAEAB9;color:#1b2a17}.badge.l{left:22px;background:#FFEB95;color:#2d2a12}
+.pic img{pointer-events:none}
 .card{flex:1;background:var(--card);border-radius:18px;display:flex;flex-direction:column;align-items:center;padding:12px 12px 14px;max-height:640px}
 .pic{width:100%;aspect-ratio:1.1;border-radius:10px;overflow:hidden;background:linear-gradient(150deg,#2A2A31,#1b1b20);display:grid;place-items:center;position:relative}
 .pic img{width:100%;height:100%;object-fit:cover}
@@ -235,15 +240,22 @@ $('#detail').addEventListener('click',e=>{
 });
 
 /* ---------- daily cards ---------- */
-let set=[],pos=0;
+let set=[],pos=0,busy=false;
+const slides=()=>[...$('#deck').querySelectorAll('.slide[data-i]')];
+function layout(){
+  slides().forEach(el=>{const k=+el.dataset.i-pos;
+    if(k<0)return;
+    el.style.zIndex=100-k;el.style.opacity=k>2?0:1;el.style.pointerEvents=k?'none':'auto';
+    el.style.transform=`translateY(${-14*k}px) scale(${1-.05*k})`;});
+  $('#grade').classList.toggle('hide',pos>=set.length);
+}
 function startTrain(){
-  set=dueList().map(w=>w.id);if(!set.length)return;pos=0;
+  set=dueList().map(w=>w.id);if(!set.length)return;pos=0;busy=false;
   $('#deck').innerHTML=set.map((id,i)=>slide(id,i)).join('');
-  $('#grade').classList.remove('hide');
-  $('#train').classList.remove('hide');$('#deck').scrollLeft=0;document.body.style.overflow='hidden';
-  set.forEach((id,i)=>{const w=words.find(x=>x.id===id);
-    picture(w).then(u=>{if(!/^https:\/\//.test(u))return;const p=$('#deck').children[i]&&$('#deck').children[i].querySelector('.pic');if(!p)return;const im=new Image();im.alt='';im.onload=()=>{p.innerHTML='';p.appendChild(im)};im.src=u});
-    lookup(w).then(d=>{const el=$('#deck').children[i]&&$('#deck').children[i].querySelector('.ipa');if(el)el.textContent='/'+ipa(w,d,'us')+'/'});
+  $('#train').classList.remove('hide');document.body.style.overflow='hidden';layout();
+  set.forEach((id,i)=>{const w=words.find(x=>x.id===id);const el=()=>$('#deck').querySelector(`.slide[data-i="${i}"]`);
+    picture(w).then(u=>{if(!/^https:\/\//.test(u))return;const p=el()&&el().querySelector('.pic');if(!p)return;const im=new Image();im.alt='';im.draggable=false;im.onload=()=>{p.innerHTML='';p.appendChild(im)};im.src=u});
+    lookup(w).then(d=>{const x=el()&&el().querySelector('.ipa');if(x)x.textContent='/'+ipa(w,d,'us')+'/'});
   });
 }
 function slide(id,i){
@@ -253,22 +265,42 @@ function slide(id,i){
    <h3>${esc(w.word)}</h3><div class="ipa">/${esc(ipa(w,dict[w.id],'us'))}/</div>
    <div class="def">${esc(shortDef(w))}</div><div class="tr" data-tr></div>
    <div class="acts"><button class="ib" data-a="fav" aria-label="Favourite" aria-pressed="${!!w.fav}">${ic.heart}</button><button class="ib" data-a="say" aria-label="Listen">${ic.spk}</button><button class="ib" data-a="tr" aria-label="Translate">${ic.tr}</button></div>
-   <div class="pg">${i+1} / ${set.length}</div></div></div>`;
+   <div class="pg">${i+1} / ${set.length}</div></div><span class="badge k">I KNOW IT</span><span class="badge l">STILL LEARNING</span></div>`;
 }
 function doneSlide(){
-  $('#deck').insertAdjacentHTML('beforeend',`<div class="slide" data-end><div class="done"><h3>That's all for today</h3><p>${set.length} words reviewed. New reviews are scheduled automatically.</p><button class="wide" style="max-width:300px;margin-top:12px" id="gotit">GOT IT</button></div></div>`);
+  $('#deck').insertAdjacentHTML('beforeend',`<div class="slide" data-end style="z-index:1"><div class="done"><h3>That's all for today</h3><p>${set.length} words reviewed. New reviews are scheduled automatically.</p><button class="wide" style="max-width:300px;margin-top:12px" id="gotit">GOT IT</button></div></div>`);
 }
-function goTo(i){const s=$('#deck').children[i];if(s)s.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
-function grade(ok){
-  const id=set[pos];const w=words.find(x=>x.id===id);if(!w)return;
-  const st=ok?Math.min((w.stage||0)+1,STEPS.length-1):0;
-  save(id,{stage:st,due:addDays(ok?STEPS[st]:1)});
-  if(pos===set.length-1){if(!$('[data-end]'))doneSlide();$('#grade').classList.add('hide');goTo(set.length)}
-  else goTo(pos+1);
+function fly(ok,dx){
+  const el=$('#deck').querySelector(`.slide[data-i="${pos}"]`);if(!el||busy)return;busy=true;
+  const id=set[pos],w=words.find(x=>x.id===id);
+  if(w){const st=ok?Math.min((w.stage||0)+1,STEPS.length-1):0;save(id,{stage:st,due:addDays(ok?STEPS[st]:1)})}
+  const x=(ok?1:-1)*Math.max(innerWidth,500);
+  el.classList.remove('drag');el.style.transform=`translate(${x}px,${dx?40:0}px) rotate(${ok?18:-18}deg)`;el.style.opacity=0;el.style.pointerEvents='none';
+  pos++;if(pos>=set.length&&!$('[data-end]'))doneSlide();
+  layout();setTimeout(()=>{el.remove();busy=false},350);
 }
-$('#yes').addEventListener('click',()=>grade(true));
-$('#no').addEventListener('click',()=>grade(false));
-$('#deck').addEventListener('scroll',()=>{const d=$('#deck');pos=Math.round(d.scrollLeft/d.clientWidth);$('#grade').classList.toggle('hide',pos>=set.length)},{passive:true});
+$('#yes').addEventListener('click',()=>fly(true));
+$('#no').addEventListener('click',()=>fly(false));
+{let d=null;
+ $('#deck').addEventListener('pointerdown',e=>{
+   if(e.target.closest('button')||busy)return;const el=e.target.closest('.slide[data-i]');if(!el||+el.dataset.i!==pos)return;
+   d={el,x:e.clientX,y:e.clientY,t:performance.now(),dx:0,on:false,id:e.pointerId};
+ });
+ addEventListener('pointermove',e=>{
+   if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+   if(!d.on){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){d=null;return}d.on=true;d.el.classList.add('drag');try{d.el.setPointerCapture(d.id)}catch(_){}}
+   d.dx=dx;d.el.style.transform=`translate(${dx}px,${dy*.15}px) rotate(${dx/18}deg)`;
+   const a=Math.min(Math.abs(dx)/90,1);d.el.querySelector('.badge.k').style.opacity=dx>0?a:0;d.el.querySelector('.badge.l').style.opacity=dx<0?a:0;
+ });
+ const end=e=>{
+   if(!d||e.pointerId!==d.id)return;const g=d;d=null;if(!g.on)return;
+   const v=Math.abs(g.dx)/(performance.now()-g.t);
+   g.el.querySelectorAll('.badge').forEach(b=>b.style.opacity=0);
+   if(Math.abs(g.dx)>110||(v>.6&&Math.abs(g.dx)>40))fly(g.dx>0,1);
+   else{g.el.classList.remove('drag');layout()}
+ };
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+}
 $('#deck').addEventListener('click',e=>{
   if(e.target.id==='gotit'){closeTrain();return}
   const b=e.target.closest('[data-a]');if(!b)return;
@@ -280,7 +312,7 @@ $('#deck').addEventListener('click',e=>{
 function closeTrain(){$('#train').classList.add('hide');document.body.style.overflow='';renderList()}
 $('#exit').addEventListener('click',closeTrain);
 $('#start').addEventListener('click',startTrain);
-document.addEventListener('keydown',e=>{if($('#train').classList.contains('hide'))return;if(e.key==='ArrowRight')goTo(pos+1);if(e.key==='ArrowLeft')goTo(pos-1);if(e.key==='Escape')closeTrain()});
+document.addEventListener('keydown',e=>{if($('#train').classList.contains('hide'))return;if(e.key==='ArrowRight')fly(true);if(e.key==='ArrowLeft')fly(false);if(e.key==='Escape')closeTrain()});
 
 /* ---------- data ---------- */
 function save(id,patch){
