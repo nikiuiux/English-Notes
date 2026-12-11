@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796955728';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796955856';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -226,14 +226,16 @@ let primed=false;
 addEventListener('pointerdown',()=>{if(primed)return;primed=true;
 },{capture:true});
 const audios={};
-function audioFor(url){if(!audios[url]){const a=new Audio();a.preload='auto';a.setAttribute('playsinline','');a.src=url;audios[url]=a}return audios[url]}
-function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',2500)}
+function audioFor(url){if(!audios[url]){const a=new Audio();a.preload='auto';a.setAttribute('playsinline','');a.src=url;a.load();audios[url]=a}return audios[url]}
+function toast(t){return;let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',2500)}
 function say(w,accent){
   toast('tap: '+w.word);
   const d=dict[w.id];const lang=accent==='uk'?'en-GB':'en-US';
   const url=d?(accent==='uk'?d.ukA:accent==='us'?d.usA:(d.usA||d.ukA)):'';
   if(!d)lookup(w);
-  if(url&&!w.word.includes(' ')){
+  const ready=url&&audios[url]&&audios[url].readyState>=3;
+  if(url&&!ready&&!w.word.includes(' '))audioFor(url).load();
+  if(ready&&!w.word.includes(' ')){
     try{const el=audioFor(url);el.currentTime=0;const p=el.play();
       if(p&&p.then)p.then(()=>toast('🔊 dictionary')).catch(err=>{toast('dictionary audio blocked: '+(err&&err.name)+' → voice');speak(w.word,lang)});return}catch(e){toast('audio error: '+e.name)}
   }
