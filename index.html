@@ -24,11 +24,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
 .ib svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .hide{display:none!important}
+#toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translate(-50%,-150%);z-index:50;background:#fff;color:#111;font:600 13px Manrope,sans-serif;padding:8px 14px;border-radius:10px;transition:transform .25s;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796955423';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796955599';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -208,16 +210,26 @@ async function picture(w){
 }
 let audio=null;
 function speak(text,lang){
-  try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.9;
-  const v=ss.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith(u.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}
+  try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.9;u.onstart=()=>toast('🔊 voice');u.onerror=e=>toast('voice error: '+e.error);
+  const v=ss.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith(u.lang));if(v)u.voice=v;ss.speak(u);setTimeout(()=>{if(!ss.speaking)toast('voice did not start')},1500)}catch(e){toast('no voice: '+e.name)}
 }
 /* must start sound inside the tap itself: iPhone blocks audio started after a network wait */
+/* one reusable player: iPhone unlocks an element once, on the first tap */
+const player=document.createElement('audio');player.setAttribute('playsinline','');player.preload='auto';document.body.appendChild(player);
+let primed=false;
+addEventListener('pointerdown',()=>{if(primed)return;primed=true;
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
+  try{player.muted=true;player.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=player.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+},{capture:true});
+function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',2500)}
 function say(w,accent){
+  toast('tap: '+w.word);
   const d=dict[w.id];const lang=accent==='uk'?'en-GB':'en-US';
   const url=d?(accent==='uk'?d.ukA:accent==='us'?d.usA:(d.usA||d.ukA)):'';
   if(!d)lookup(w);
   if(url&&!w.word.includes(' ')){
-    try{if(audio)audio.pause();audio=new Audio(url);const p=audio.play();if(p&&p.catch)p.catch(()=>speak(w.word,lang));return}catch(e){}
+    try{player.muted=false;player.src=url;const p=player.play();
+      if(p&&p.then)p.then(()=>toast('🔊 dictionary')).catch(err=>{toast('dictionary audio blocked: '+(err&&err.name)+' → voice');speak(w.word,lang)});return}catch(e){toast('audio error: '+e.name)}
   }
   speak(w.word,lang);
 }
