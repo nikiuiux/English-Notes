@@ -26,6 +26,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+/* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
+{const V='1796954240';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+</script>
 </head>
 <body>
 <div class="app">
