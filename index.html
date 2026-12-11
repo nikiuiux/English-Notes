@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796954796';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796954911';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -103,9 +103,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .face.back{transform:rotateY(180deg);justify-content:center;text-align:center;padding:0 4cqw}
 .faces.flip .front{transform:rotateY(-180deg)}.faces.flip .back{transform:rotateY(0)}
-.back h3{margin:0 0 3cqw}
-.ru2{font-size:5.4cqw;color:#fff;font-weight:500}
-.ex2{margin-top:5cqw;color:var(--soft);font-size:3.9cqw;font-style:italic}
+.back h3{margin:0 0 4cqw}
+.exs{list-style:none;margin:2cqw 0 0;padding:0;display:grid;gap:3.4cqw}
+.exs li{color:var(--soft);font-size:4.1cqw;line-height:1.4}
+.card .tr{color:var(--pri);font-size:3.9cqw;margin-top:1.5cqw;text-align:center}
+.faces{cursor:pointer}
 .credit2{position:absolute;bottom:2cqw;left:0;right:0;color:var(--dim);font-size:2.9cqw}
 .credit2 a{color:var(--soft);text-decoration:none}
 .slide{justify-content:center;align-items:center;container-type:size}
@@ -262,7 +264,7 @@ $('#detail').addEventListener('click',e=>{
 });
 
 /* ---------- daily cards ---------- */
-let set=[],pos=0,busy=false,practice=false;
+let set=[],pos=0,busy=false,practice=false,lastDrag=0;
 const slides=()=>[...$('#deck').querySelectorAll('.slide[data-i]')];
 function layout(){
   slides().forEach(el=>{const k=+el.dataset.i-pos;
@@ -287,9 +289,9 @@ function slide(id,i){
    <div class="faces">
     <div class="face front"><div class="pic"><span class="ltr">${esc(w.word.charAt(0))}</span></div>
      <h3>${esc(w.word)}</h3><div class="ipa">/${esc(ipa(w,dict[w.id],'us'))}/</div>
-     <div class="def">${esc(shortDef(w))}</div></div>
-    <div class="face back"><h3>${esc(w.word)}</h3><div class="ru2">${esc(w.ru||'no translation yet')}</div>
-     ${((w.senses||[])[0]||{}).ex&&w.senses[0].ex[0]?`<div class="ex2">${esc(w.senses[0].ex[0])}</div>`:''}
+     <div class="def">${esc(shortDef(w))}</div><div class="tr" data-tr></div></div>
+    <div class="face back"><h3>${esc(w.word)}</h3>
+     <ul class="exs">${(w.senses||[]).flatMap(x=>x.ex||[]).slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>No examples yet</li>'}</ul>
      <div class="credit2"></div></div>
    </div>
    <div class="acts"><button class="ib" data-a="fav" aria-label="Favourite" aria-pressed="${!!w.fav}">${ic.heart}</button><button class="ib" data-a="say" aria-label="Listen">${ic.spk}</button><button class="ib" data-a="tr" aria-label="Translate">${ic.tr}</button></div>
@@ -323,7 +325,7 @@ function fly(ok,dx){
      const a=Math.min(Math.abs(x)/90,1);d.el.querySelector('.badge.k').style.opacity=x>0?a:0;d.el.querySelector('.badge.l').style.opacity=x<0?a:0;});
  });
  const end=e=>{
-   if(!d||e.pointerId!==d.id)return;const g=d;d=null;if(!g.on)return;
+   if(!d||e.pointerId!==d.id)return;const g=d;d=null;if(!g.on)return;lastDrag=performance.now();
    const v=Math.abs(g.dx)/(performance.now()-g.t);
    g.el.querySelectorAll('.badge').forEach(b=>b.style.opacity=0);
    if(Math.abs(g.dx)>110||(v>.6&&Math.abs(g.dx)>40))fly(g.dx>0,1);
@@ -333,10 +335,11 @@ function fly(ok,dx){
 }
 $('#deck').addEventListener('click',e=>{
   if(e.target.id==='gotit'){closeTrain();return}
+  if(!e.target.closest('button,a')&&performance.now()-lastDrag>250){const f=e.target.closest('.faces');if(f){f.classList.toggle('flip');return}}
   const b=e.target.closest('[data-a]');if(!b)return;
   const i=+b.closest('.slide').dataset.i;const w=words.find(x=>x.id===set[i]);if(!w)return;
   if(b.dataset.a==='say')say(w);
-  if(b.dataset.a==='tr'){const f=b.closest('.card').querySelector('.faces');f.classList.toggle('flip');b.setAttribute('aria-pressed',f.classList.contains('flip'))}
+  if(b.dataset.a==='tr'){const c=b.closest('.card');c.querySelector('.faces').classList.remove('flip');const t=c.querySelector('[data-tr]');t.textContent=t.textContent?'':(w.ru||'no translation yet');b.setAttribute('aria-pressed',!!t.textContent)}
   if(b.dataset.a==='fav'){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);save(w.id,{fav:v})}
 });
 function closeTrain(){$('#train').classList.add('hide');document.body.style.overflow='';renderList()}
