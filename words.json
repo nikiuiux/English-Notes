@@ -1,195 +1,1477 @@
 [
  {
-  "id": "above",
-  "word": "above",
-  "ru": "над, выше",
+  "id": "lack",
+  "word": "lack",
+  "uk": "læk",
+  "us": "læk",
+  "ru": "недостаток, отсутствие",
   "tags": [
-   "demo"
+   "design",
+   "typography",
+   "design system"
   ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "empty shelf",
   "senses": [
    {
-    "level": "A1",
-    "pos": "preposition",
-    "def": "at or to a higher place or position than something/somebody",
-    "ex": [
-     "The water came above our knees",
-     "We were flying above the clouds"
-    ]
-   },
-   {
-    "level": "B1",
-    "pos": "preposition",
-    "def": "greater in number, level or age",
-    "ex": [
-     "increases of 5% and above",
-     "children aged 12 and above"
-    ]
-   },
-   {
-    "level": "C2",
-    "pos": "idioms",
-    "def": "too good or important for something",
-    "ex": [
-     "No one is above suspicion in this matter"
-    ]
-   }
-  ],
-  "uk": "əˈbʌv",
-  "us": "əˈbʌv",
-  "imgq": "airplane above clouds"
- },
- {
-  "id": "blood-pressure",
-  "word": "blood pressure",
-  "ru": "кровяное давление",
-  "tags": [
-   "demo",
-   "health"
-  ],
-  "senses": [
-   {
-    "level": "B1",
     "pos": "noun",
-    "def": "the pressure at which your heart sends the blood around your body",
+    "def": "the state of not having something or not having enough of it",
     "ex": [
-     "She has high blood pressure"
+     "Most type systems fail because of a lack of clear rules."
     ]
    }
   ],
-  "uk": "ˈblʌd ˌpreʃ.ər",
-  "us": "ˈblʌd ˌpreʃ.ɚ",
-  "imgq": "blood pressure monitor"
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
  },
  {
-  "id": "exercise",
-  "word": "exercise",
-  "ru": "физическая нагрузка, упражнение",
+  "id": "chain",
+  "word": "chain",
+  "uk": "tʃeɪn",
+  "us": "tʃeɪn",
+  "ru": "цепь, цепочка",
   "tags": [
-   "demo",
-   "sport"
+   "design",
+   "typography",
+   "design system"
   ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "metal chain links",
   "senses": [
    {
-    "level": "A2",
     "pos": "noun",
-    "def": "physical activity done to stay healthy",
+    "def": "a series of connected things or events",
     "ex": [
-     "I try to get some exercise every day"
+     "Every token is part of a chain from primitives to text styles."
     ]
    }
   ],
-  "uk": "ˈek.sə.saɪz",
-  "us": "ˈek.sɚ.saɪz",
-  "imgq": "woman gym workout"
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
  },
  {
-  "id": "take-something-up",
-  "word": "to take something up",
-  "ru": "заняться чем-то (начать)",
+  "id": "cluttered",
+  "word": "cluttered",
+  "uk": "ˈklʌt.əd",
+  "us": "ˈklʌt̬.ɚd",
+  "ru": "загромождённый",
   "tags": [
-   "demo",
-   "sport"
+   "design",
+   "typography",
+   "design system"
   ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "cluttered desk",
   "senses": [
    {
-    "level": "B2",
-    "pos": "phrasal verb",
-    "def": "to begin to do something",
+    "pos": "adjective",
+    "def": "covered with or full of too many things, in an untidy way",
     "ex": [
-     "She took up running last year"
+     "The style library became cluttered with custom variants."
     ]
    }
   ],
-  "uk": "teɪk ˈsʌm.θɪŋ ʌp",
-  "us": "teɪk ˈsʌm.θɪŋ ʌp",
-  "imgq": "learning new hobby"
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
  },
  {
-  "id": "medication",
-  "word": "medication",
-  "ru": "лекарство",
+  "id": "mess",
+  "word": "mess",
+  "uk": "mes",
+  "us": "mes",
+  "ru": "беспорядок, бардак",
   "tags": [
-   "demo",
-   "health"
+   "design",
+   "typography",
+   "design system"
   ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "messy room",
   "senses": [
    {
-    "level": "B2",
     "pos": "noun",
-    "def": "medicine or drugs taken to improve an illness",
+    "def": "a dirty or untidy state; a situation full of problems",
     "ex": [
-     "Are you on any medication?"
+     "Without naming rules the file turned into a mess."
     ]
    }
   ],
-  "uk": "ˌmed.ɪˈkeɪ.ʃən",
-  "us": "ˌmed.əˈkeɪ.ʃən",
-  "imgq": "pills medicine"
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
  },
  {
-  "id": "morale",
-  "word": "morale",
-  "ru": "боевой дух, настрой",
+  "id": "debate",
+  "word": "debate",
+  "uk": "dɪˈbeɪt",
+  "us": "dɪˈbeɪt",
+  "ru": "спор, дискуссия",
   "tags": [
-   "demo",
-   "work"
+   "design",
+   "typography",
+   "design system"
   ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "people debate meeting",
   "senses": [
    {
-    "level": "C1",
     "pos": "noun",
-    "def": "confidence and satisfaction",
+    "def": "a discussion in which people express different opinions",
     "ex": [
-     "Team morale is high after the launch"
+     "The team had long debates about the size of Body text."
     ]
    }
   ],
-  "uk": "məˈrɑːl",
-  "us": "məˈræl",
-  "imgq": "happy team celebrating"
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
  },
  {
-  "id": "keep-fit",
-  "word": "to keep fit",
-  "ru": "поддерживать форму",
+  "id": "argue",
+  "word": "argue",
+  "uk": "ˈɑːɡ.juː",
+  "us": "ˈɑːrɡ.juː",
+  "ru": "спорить; доказывать",
   "tags": [
-   "demo",
-   "sport"
+   "design",
+   "typography",
+   "design system"
   ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "two people arguing",
   "senses": [
    {
-    "level": "B1",
+    "pos": "verb",
+    "def": "to disagree with someone in words; to give reasons for an opinion",
+    "ex": [
+     "Designers argue about details when nobody knows why a style exists."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "exist",
+  "word": "exist",
+  "uk": "ɪɡˈzɪst",
+  "us": "ɪɡˈzɪst",
+  "ru": "существовать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "lone tree field",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to be real or present",
+    "ex": [
+     "Every text style should explain why it exists."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "gradually",
+  "word": "gradually",
+  "uk": "ˈɡrædʒ.u.ə.li",
+  "us": "ˈɡrædʒ.u.ə.li",
+  "ru": "постепенно",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "staircase steps",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "slowly, over a period of time",
+    "ex": [
+     "The system gradually filled up with duplicates."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "multiple",
+  "word": "multiple",
+  "uk": "ˈmʌl.tɪ.pəl",
+  "us": "ˈmʌl.t̬ə.pəl",
+  "ru": "многочисленный, несколько",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "many colorful balloons",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "many, or more than one",
+    "ex": [
+     "We found multiple versions of the same Body style."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "blurred",
+  "word": "blurred",
+  "uk": "blɜːd",
+  "us": "blɝːd",
+  "ru": "размытый",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "blurred city lights",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "not clear; difficult to see or understand",
+    "ex": [
+     "A blurred hierarchy makes the page hard to scan."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "responsive",
+  "word": "responsive",
+  "uk": "rɪˈspɒn.sɪv",
+  "us": "rɪˈspɑːn.sɪv",
+  "ru": "адаптивный",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "laptop tablet phone screens",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "(of a design) adapting to different screen sizes",
+    "ex": [
+     "Responsive behaviour breaks when a new breakpoint appears."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "common-pitfall",
+  "word": "common pitfall",
+  "uk": "ˈkɒm.ən ˈpɪt.fɔːl",
+  "us": "ˈkɑː.mən ˈpɪt.fɑːl",
+  "ru": "типичная ловушка, частая ошибка",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "hole in road",
+  "senses": [
+   {
     "pos": "phrase",
-    "def": "to stay healthy and strong by exercising",
+    "def": "a typical mistake or hidden problem that many people meet",
     "ex": [
-     "I go swimming to keep fit"
+     "Duplicated styles are a common pitfall in typography."
     ]
    }
   ],
-  "uk": "kiːp fɪt",
-  "us": "kiːp fɪt",
-  "imgq": "push ups workout"
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
  },
  {
-  "id": "squash",
-  "word": "squash",
-  "ru": "сквош",
+  "id": "flair",
+  "word": "flair",
+  "uk": "fleər",
+  "us": "fler",
+  "ru": "чутьё, талант; изюминка",
   "tags": [
-   "demo",
-   "sport"
+   "design",
+   "typography",
+   "design system"
   ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "artist painting",
   "senses": [
    {
-    "level": "B1",
     "pos": "noun",
-    "def": "a sport that involves hitting a ball against a wall",
+    "def": "a natural ability to do something well; an original, attractive quality",
     "ex": [
-     "Do you want a game of squash after work?"
+     "Good typography needs structure, not just flair."
     ]
    }
   ],
-  "uk": "skwɒʃ",
-  "us": "skwɑːʃ",
-  "imgq": "squash court players"
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "pick",
+  "word": "pick",
+  "uk": "pɪk",
+  "us": "pɪk",
+  "ru": "выбирать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "choosing fruit market",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to choose something from a group",
+    "ex": [
+     "This guide won't help you pick the perfect font."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "scattered",
+  "word": "scattered",
+  "uk": "ˈskæt.əd",
+  "us": "ˈskæt̬.ɚd",
+  "ru": "разрозненный, разбросанный",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "scattered leaves",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "spread over a large area or in many places, not together",
+    "ex": [
+     "The guide turns scattered decisions into one structure."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "decision",
+  "word": "decision",
+  "uk": "dɪˈsɪʒ.ən",
+  "us": "dɪˈsɪʒ.ən",
+  "ru": "решение",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "crossroads signpost",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "a choice that you make after thinking",
+    "ex": [
+     "Change one decision and everything updates."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "rely-on",
+  "word": "rely on",
+  "uk": "rɪˈlaɪ ɒn",
+  "us": "rɪˈlaɪ ɑːn",
+  "ru": "полагаться на",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "hands holding together",
+  "senses": [
+   {
+    "pos": "phrasal verb",
+    "def": "to need or trust someone or something",
+    "ex": [
+     "A structure the whole team can rely on."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "governance",
+  "word": "governance",
+  "uk": "ˈɡʌv.ən.əns",
+  "us": "ˈɡʌv.ɚ.nəns",
+  "ru": "управление, регламент",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "meeting room board",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "the rules and process for controlling how something is managed",
+    "ex": [
+     "Basic governance keeps new styles from appearing randomly."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "predictably",
+  "word": "predictably",
+  "uk": "prɪˈdɪk.tə.bli",
+  "us": "prɪˈdɪk.tə.bli",
+  "ru": "предсказуемо",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "metronome",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "in a way that you expect",
+    "ex": [
+     "Everything adapts predictably, without manual fixes."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "constant",
+  "word": "constant",
+  "uk": "ˈkɒn.stənt",
+  "us": "ˈkɑːn.stənt",
+  "ru": "постоянный",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "waves on shore",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "happening all the time or never changing",
+    "ex": [
+     "No more constant clean-up of the style library."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "approach",
+  "word": "approach",
+  "uk": "əˈprəʊtʃ",
+  "us": "əˈproʊtʃ",
+  "ru": "подход",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "path through forest",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "a way of dealing with something",
+    "ex": [
+     "The approach in this guide mirrors the product structure."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "directly",
+  "word": "directly",
+  "uk": "daɪˈrekt.li",
+  "us": "dəˈrekt.li",
+  "ru": "напрямую",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "straight road",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "without anything or anyone in between",
+    "ex": [
+     "Each step maps directly to an artifact in Figma."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "reflect",
+  "word": "reflect",
+  "uk": "rɪˈflekt",
+  "us": "rɪˈflekt",
+  "ru": "отражать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "mountain lake reflection",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to show or be a sign of something",
+    "ex": [
+     "The token names reflect how the product is built."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "correspond",
+  "word": "correspond",
+  "uk": "ˌkɒr.ɪˈspɒnd",
+  "us": "ˌkɔːr.əˈspɑːnd",
+  "ru": "соответствовать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "puzzle pieces",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to match or be similar to something",
+    "ex": [
+     "Each step corresponds to a specific artifact."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "cohesive",
+  "word": "cohesive",
+  "uk": "kəʊˈhiː.sɪv",
+  "us": "koʊˈhiː.sɪv",
+  "ru": "сплочённый, цельный",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "team huddle",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "forming a united whole",
+    "ex": [
+     "You end up with a cohesive system, not a pile of styles."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "coherent",
+  "word": "coherent",
+  "uk": "kəʊˈhɪə.rənt",
+  "us": "koʊˈhɪr.ənt",
+  "ru": "связный, последовательный",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "neatly arranged objects",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "logical and well organised, easy to understand",
+    "ex": [
+     "A coherent type scale is easy to explain to developers."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "maintain",
+  "word": "maintain",
+  "uk": "meɪnˈteɪn",
+  "us": "meɪnˈteɪn",
+  "ru": "поддерживать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "gardener trimming plants",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to keep something in good condition or at the same level",
+    "ex": [
+     "A system you can maintain without a dedicated person."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "evolve",
+  "word": "evolve",
+  "uk": "ɪˈvɒlv",
+  "us": "ɪˈvɑːlv",
+  "ru": "развиваться, эволюционировать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "butterfly cocoon",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to change or develop gradually",
+    "ex": [
+     "The system should evolve together with the product."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "perpetually",
+  "word": "perpetually",
+  "uk": "pəˈpetʃ.u.ə.li",
+  "us": "pɚˈpetʃ.u.ə.li",
+  "ru": "вечно, постоянно",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "infinity loop",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "all the time, without ending",
+    "ex": [
+     "Without rules the file feels perpetually unfinished."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "partially",
+  "word": "partially",
+  "uk": "ˈpɑː.ʃəl.i",
+  "us": "ˈpɑːr.ʃəl.i",
+  "ru": "частично",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "half moon",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "not completely",
+    "ex": [
+     "The system lives partially in Figma and partially in code."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "boundary",
+  "word": "boundary",
+  "uk": "ˈbaʊn.dər.i",
+  "us": "ˈbaʊn.dɚ.i",
+  "ru": "граница",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "fence field",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "a line that marks the limit of an area",
+    "ex": [
+     "There is no clear boundary between design and code."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "establish",
+  "word": "establish",
+  "uk": "ɪˈstæb.lɪʃ",
+  "us": "ɪˈstæb.lɪʃ",
+  "ru": "устанавливать, закладывать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "laying foundation bricks",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to set up something that will exist for a long time",
+    "ex": [
+     "The scale establishes the rhythm of the whole interface."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "guesswork",
+  "word": "guesswork",
+  "uk": "ˈɡes.wɜːk",
+  "us": "ˈɡes.wɝːk",
+  "ru": "догадки, гадание",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "question marks",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "the process of trying to find an answer by guessing",
+    "ex": [
+     "Clear roles remove guesswork from choosing a style."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "in-doing-so",
+  "word": "in doing so",
+  "uk": "ɪn ˈduː.ɪŋ səʊ",
+  "us": "ɪn ˈduː.ɪŋ soʊ",
+  "ru": "тем самым, при этом",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "domino effect",
+  "senses": [
+   {
+    "pos": "phrase",
+    "def": "as a result of doing the thing just mentioned",
+    "ex": [
+     "We merged the styles and, in doing so, removed duplicates."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "preserve",
+  "word": "preserve",
+  "uk": "prɪˈzɜːv",
+  "us": "prɪˈzɝːv",
+  "ru": "сохранять",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "jars of preserves",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to keep something as it is, to stop it from changing",
+    "ex": [
+     "Semantic tokens preserve meaning when values change."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "occur",
+  "word": "occur",
+  "uk": "əˈkɜːr",
+  "us": "əˈkɝː",
+  "ru": "происходить, случаться",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "lightning storm",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to happen",
+    "ex": [
+     "Breaks occur when a new breakpoint is added."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "responsibility",
+  "word": "responsibility",
+  "uk": "rɪˌspɒn.səˈbɪl.ə.ti",
+  "us": "rɪˌspɑːn.səˈbɪl.ə.t̬i",
+  "ru": "ответственность, зона ответственности",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "hands holding small plant",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "something that it is your job or duty to deal with",
+    "ex": [
+     "Each layer has its own responsibility."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "exception",
+  "word": "exception",
+  "uk": "ɪkˈsep.ʃən",
+  "us": "ɪkˈsep.ʃən",
+  "ru": "исключение",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "one red apple among green",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "someone or something not included in a rule",
+    "ex": [
+     "Every exception should be documented."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "reusable",
+  "word": "reusable",
+  "uk": "ˌriːˈjuː.zə.bəl",
+  "us": "ˌriːˈjuː.zə.bəl",
+  "ru": "многоразовый",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "reusable cup",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "can be used again",
+    "ex": [
+     "Text roles are reusable across all screens."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "intent",
+  "word": "intent",
+  "uk": "ɪnˈtent",
+  "us": "ɪnˈtent",
+  "ru": "намерение, назначение",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "archer aiming target",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "what you plan or want to do; purpose",
+    "ex": [
+     "A token name should describe intent, not a value."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "rather",
+  "word": "rather",
+  "uk": "ˈrɑː.ðər",
+  "us": "ˈræð.ɚ",
+  "ru": "скорее, а не",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "two paths choice",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "used to say what is true instead of something else",
+    "ex": [
+     "Name styles by role rather than by size."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "appearance",
+  "word": "appearance",
+  "uk": "əˈpɪə.rəns",
+  "us": "əˈpɪr.əns",
+  "ru": "внешний вид; появление",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "mirror reflection",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "the way someone or something looks",
+    "ex": [
+     "Primitives define appearance; roles define meaning."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "emerge",
+  "word": "emerge",
+  "uk": "ɪˈmɜːdʒ",
+  "us": "ɪˈmɝːdʒ",
+  "ru": "появляться, возникать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "sun emerging clouds",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to appear or become known",
+    "ex": [
+     "Patterns emerge once you audit all text styles."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "embedded",
+  "word": "embedded",
+  "uk": "ɪmˈbed.ɪd",
+  "us": "ɪmˈbed.ɪd",
+  "ru": "встроенный",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "stone embedded in wall",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "fixed firmly inside something else",
+    "ex": [
+     "Responsive logic is embedded in the text styles."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "represent",
+  "word": "represent",
+  "uk": "ˌrep.rɪˈzent",
+  "us": "ˌrep.rɪˈzent",
+  "ru": "представлять, обозначать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "map with pins",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to be a sign or symbol of something",
+    "ex": [
+     "Each token represents one design decision."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "assemble",
+  "word": "assemble",
+  "uk": "əˈsem.bəl",
+  "us": "əˈsem.bəl",
+  "ru": "собирать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "assembling furniture",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to put together the parts of something",
+    "ex": [
+     "Text styles are assembled from tokens."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "merely",
+  "word": "merely",
+  "uk": "ˈmɪə.li",
+  "us": "ˈmɪr.li",
+  "ru": "лишь, просто",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "single feather",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "only; nothing more than",
+    "ex": [
+     "A style is not merely a font size."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "underlying",
+  "word": "underlying",
+  "uk": "ˌʌn.dəˈlaɪ.ɪŋ",
+  "us": "ˌʌn.dɚˈlaɪ.ɪŋ",
+  "ru": "лежащий в основе",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "tree roots",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "real but not immediately obvious; lying under something",
+    "ex": [
+     "The underlying scale keeps sizes consistent."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "require",
+  "word": "require",
+  "uk": "rɪˈkwaɪər",
+  "us": "rɪˈkwaɪr",
+  "ru": "требовать",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "key and lock",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to need something",
+    "ex": [
+     "A new style requires a clear reason."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "deprecated",
+  "word": "deprecated",
+  "uk": "ˈdep.rə.keɪ.tɪd",
+  "us": "ˈdep.rə.keɪ.t̬ɪd",
+  "ru": "устаревший (не рекомендуемый)",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "old typewriter",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "(of a feature) still available but no longer recommended",
+    "ex": [
+     "Deprecated styles stay in the file until the migration ends."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "inevitably",
+  "word": "inevitably",
+  "uk": "ɪˈnev.ɪ.tə.bli",
+  "us": "ɪˌnev.ə.t̬ə.bli",
+  "ru": "неизбежно",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "sunset horizon",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "in a way that cannot be avoided",
+    "ex": [
+     "Without governance the system inevitably grows duplicates."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "regardless",
+  "word": "regardless",
+  "uk": "rɪˈɡɑːd.ləs",
+  "us": "rɪˈɡɑːrd.ləs",
+  "ru": "независимо от, несмотря на",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "lighthouse storm",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "despite; not being affected by something",
+    "ex": [
+     "Text stays readable regardless of the screen size."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "initially",
+  "word": "initially",
+  "uk": "ɪˈnɪʃ.əl.i",
+  "us": "ɪˈnɪʃ.əl.i",
+  "ru": "изначально",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "seedling sprout",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "at the beginning",
+    "ex": [
+     "Initially the scale had only five sizes."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "reinforce",
+  "word": "reinforce",
+  "uk": "ˌriː.ɪnˈfɔːs",
+  "us": "ˌriː.ɪnˈfɔːrs",
+  "ru": "усиливать, укреплять",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "steel reinforcement concrete",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to make something stronger",
+    "ex": [
+     "Consistent spacing reinforces the hierarchy."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "stage",
+  "word": "stage",
+  "uk": "steɪdʒ",
+  "us": "steɪdʒ",
+  "ru": "этап, стадия",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "rocket launch stages",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "a period or step in a process",
+    "ex": [
+     "At this stage we only define primitives."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "vital",
+  "word": "vital",
+  "uk": "ˈvaɪ.təl",
+  "us": "ˈvaɪ.t̬əl",
+  "ru": "жизненно важный",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "heartbeat monitor",
+  "senses": [
+   {
+    "pos": "adjective",
+    "def": "necessary or extremely important",
+    "ex": [
+     "Clear naming is vital for a shared system."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "strictly",
+  "word": "strictly",
+  "uk": "ˈstrɪkt.li",
+  "us": "ˈstrɪkt.li",
+  "ru": "строго",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "ruler measuring",
+  "senses": [
+   {
+    "pos": "adverb",
+    "def": "exactly; in a way that must be obeyed",
+    "ex": [
+     "Use only the styles strictly defined in the library."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "spin",
+  "word": "spin",
+  "uk": "spɪn",
+  "us": "spɪn",
+  "ru": "вращаться, крутиться",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "spinning top",
+  "senses": [
+   {
+    "pos": "verb",
+    "def": "to turn round and round quickly",
+    "ex": [
+     "Teams spin in circles debating font sizes."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
+ },
+ {
+  "id": "sequence",
+  "word": "sequence",
+  "uk": "ˈsiː.kwəns",
+  "us": "ˈsiː.kwəns",
+  "ru": "последовательность",
+  "tags": [
+   "design",
+   "typography",
+   "design system"
+  ],
+  "source": "Typography System 101: a Step-by-Step Guide",
+  "note": "designsystems.surf",
+  "imgq": "dominoes in a row",
+  "senses": [
+   {
+    "pos": "noun",
+    "def": "a series of things that follow each other in a particular order",
+    "ex": [
+     "Follow the steps in sequence: scale, tokens, roles."
+    ]
+   }
+  ],
+  "url": "https://designsystems.surf/articles/typography-system-101-a-step-by-step-guide"
  }
 ]

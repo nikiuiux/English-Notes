@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796955087';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796955334';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -256,7 +256,7 @@ function openWord(id){
   ${w.ru?`<div class="ru">${esc(w.ru)}</div>`:''}
   ${(w.senses||[]).map(s=>`<div class="sense"><div class="chips">${[s.level,s.pos].filter(Boolean).map(tagChip).join('')}</div><p>${esc(s.def)}</p>${(s.ex||[]).length?`<div class="ex"><em>example</em>${s.ex.map((x,i)=>(i?'<span></span>':'')+`<div>${esc(x)}</div>`).join('')}</div>`:''}</div>`).join('')}
   <div class="blk"><div class="lab">Tags</div><div class="chips">${(w.tags||[]).map(tagChip).join('')||'<span style="color:var(--dim)">No tags</span>'}</div></div>
-  ${w.source?`<div class="blk"><div class="lab">Source</div><div class="src"><div><b>${esc(w.source)}</b>${w.note?`<small>${esc(w.note)}</small>`:''}</div></div></div>`:''}
+  ${w.source?`<div class="blk"><div class="lab">Source</div><${/^https:\/\//.test(w.url||'')?'a href="'+esc(w.url)+'" target="_blank" rel="noopener"':'div'} class="src" style="color:inherit;text-decoration:none"><div><b>${esc(w.source)}</b>${w.note?`<small>${esc(w.note)}</small>`:''}</div></${/^https:\/\//.test(w.url||'')?'a':'div'}></div>`:''}
   <div class="blk"><div class="lab">Learning progress</div><div class="prog">${STEPS.slice(1).map((_,i)=>`<i class="${i<st?'on':''}"></i>`).join('')}</div>
   <div class="lab" style="text-transform:none">${st?'Next review '+esc(w.due):'New word, in today’s set'}</div>
   <button class="wide" id="reset">RESET PROGRESS</button></div>`;
