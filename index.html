@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796954911';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796954955';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -108,6 +108,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 .exs li{color:var(--soft);font-size:4.1cqw;line-height:1.4}
 .card .tr{color:var(--pri);font-size:3.9cqw;margin-top:1.5cqw;text-align:center}
 .faces{cursor:pointer}
+.swap{margin-top:6cqw;height:10cqw;padding:0 4cqw;border-radius:2.6cqw;background:var(--chip);color:var(--soft);font-size:3.4cqw;font-weight:600}
 .credit2{position:absolute;bottom:2cqw;left:0;right:0;color:var(--dim);font-size:2.9cqw}
 .credit2 a{color:var(--soft);text-decoration:none}
 .slide{justify-content:center;align-items:center;container-type:size}
@@ -185,20 +186,25 @@ async function lookup(w){
   }catch(e){return {}}
 }
 const UNSPLASH='fMWKkG1vSPoFJSs5I7FKO6uMmc4Lv0jQ9kj-C7oPP3w';
-let pics2=load('en-notes-unsplash',{});
-async function picture(w){
-  if(w.img)return {u:w.img};
+let pics2=load('en-notes-unsplash2',{});
+let picIdx=load('en-notes-picidx',{});
+async function picList(w){
   const q=w.imgq||w.word.replace(/^to /,'').replace(/ something| somebody/g,'');
   const key=w.id+'|'+q;
   if(pics2[key])return pics2[key];
   try{
-    const r=await fetch('https://api.unsplash.com/search/photos?per_page=1&content_filter=high&orientation=squarish&query='+encodeURIComponent(q),{headers:{Authorization:'Client-ID '+UNSPLASH}});
-    if(!r.ok)return {};
-    const j=await r.json();const p=j.results&&j.results[0];if(!p)return {};
-    const ref='?utm_source=english_notes&utm_medium=referral';
-    const res={u:p.urls.small,a:p.user.name,l:p.user.links.html+ref};
-    pics2[key]=res;store('en-notes-unsplash',pics2);return res;
-  }catch(e){return {}}
+    const r=await fetch('https://api.unsplash.com/search/photos?per_page=12&content_filter=high&order_by=relevant&query='+encodeURIComponent(q),{headers:{Authorization:'Client-ID '+UNSPLASH}});
+    if(!r.ok)return [];
+    const j=await r.json();const ref='?utm_source=english_notes&utm_medium=referral';
+    /* the top 6 by relevance, best-liked first: popular photos are usually the clean, well-lit ones */
+    const top=(j.results||[]).slice(0,6).sort((a,b)=>b.likes-a.likes).concat((j.results||[]).slice(6));
+    const list=top.map(p=>({u:p.urls.raw+'&w=900&h=760&fit=crop&crop=entropy&q=80&auto=format',a:p.user.name,l:p.user.links.html+ref}));
+    pics2[key]=list;store('en-notes-unsplash2',pics2);return list;
+  }catch(e){return []}
+}
+async function picture(w){
+  if(w.img)return {u:w.img};
+  const l=await picList(w);return l.length?l[(picIdx[w.id]||0)%l.length]:{};
 }
 let audio=null;
 function speak(text,lang){
@@ -278,10 +284,14 @@ function startTrain(){
   $('#deck').innerHTML=set.map((id,i)=>slide(id,i)).join('');
   $('#train').classList.remove('hide');document.body.style.overflow='hidden';layout();
   set.forEach((id,i)=>{const w=words.find(x=>x.id===id);const el=()=>$('#deck').querySelector(`.slide[data-i="${i}"]`);
-    picture(w).then(r=>{if(!r||!/^https:\/\//.test(r.u||''))return;const p=el()&&el().querySelector('.pic');if(!p)return;const im=new Image();im.alt='';im.draggable=false;
-      im.onload=()=>{p.innerHTML='';p.appendChild(im);const c=el()&&el().querySelector('.credit2');if(c&&r.a&&/^https:\/\//.test(r.l)){c.innerHTML='Photo: <a target="_blank" rel="noopener"></a> on <a target="_blank" rel="noopener" href="https://unsplash.com/?utm_source=english_notes&utm_medium=referral">Unsplash</a>';const a=c.querySelector('a');a.href=r.l;a.textContent=r.a}};im.src=r.u});
+    showPic(w,i);
     lookup(w).then(d=>{const x=el()&&el().querySelector('.ipa');if(x)x.textContent='/'+ipa(w,d,'us')+'/'});
   });
+}
+function showPic(w,i){
+  const el=$('#deck').querySelector(`.slide[data-i="${i}"]`);
+  picture(w).then(r=>{if(!el||!r||!/^https:\/\//.test(r.u||''))return;const p=el.querySelector('.pic');const im=new Image();im.alt='';im.draggable=false;
+    im.onload=()=>{p.innerHTML='';p.appendChild(im);const c=el.querySelector('.credit2');if(c&&r.a&&/^https:\/\//.test(r.l)){c.innerHTML='Photo: <a target="_blank" rel="noopener"></a> on <a target="_blank" rel="noopener" href="https://unsplash.com/?utm_source=english_notes&utm_medium=referral">Unsplash</a>';const a=c.querySelector('a');a.href=r.l;a.textContent=r.a}};im.src=r.u});
 }
 function slide(id,i){
   const w=words.find(x=>x.id===id)||{word:''};
@@ -292,7 +302,7 @@ function slide(id,i){
      <div class="def">${esc(shortDef(w))}</div><div class="tr" data-tr></div></div>
     <div class="face back"><h3>${esc(w.word)}</h3>
      <ul class="exs">${(w.senses||[]).flatMap(x=>x.ex||[]).slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>No examples yet</li>'}</ul>
-     <div class="credit2"></div></div>
+     <button class="swap" data-a="swap">Another picture</button><div class="credit2"></div></div>
    </div>
    <div class="acts"><button class="ib" data-a="fav" aria-label="Favourite" aria-pressed="${!!w.fav}">${ic.heart}</button><button class="ib" data-a="say" aria-label="Listen">${ic.spk}</button><button class="ib" data-a="tr" aria-label="Translate">${ic.tr}</button></div>
    <div class="pg">${i+1} / ${set.length}</div></div><span class="badge k">I KNOW IT</span><span class="badge l">STILL LEARNING</span></div>`;
@@ -339,6 +349,7 @@ $('#deck').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const i=+b.closest('.slide').dataset.i;const w=words.find(x=>x.id===set[i]);if(!w)return;
   if(b.dataset.a==='say')say(w);
+  if(b.dataset.a==='swap'){picIdx[w.id]=(picIdx[w.id]||0)+1;store('en-notes-picidx',picIdx);showPic(w,i);b.closest('.faces').classList.remove('flip')}
   if(b.dataset.a==='tr'){const c=b.closest('.card');c.querySelector('.faces').classList.remove('flip');const t=c.querySelector('[data-tr]');t.textContent=t.textContent?'':(w.ru||'no translation yet');b.setAttribute('aria-pressed',!!t.textContent)}
   if(b.dataset.a==='fav'){const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);save(w.id,{fav:v})}
 });
