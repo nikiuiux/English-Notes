@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-of
 </style>
 <script>
 /* auto-update: GitHub Pages caches pages for 10 minutes; reload when a newer version is published */
-{const V='1796955599';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
+{const V='1796955728';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{t=t.trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t)}).catch(()=>{})}
 </script>
 </head>
 <body>
@@ -210,17 +210,23 @@ async function picture(w){
 }
 let audio=null;
 function speak(text,lang){
-  try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.9;u.onstart=()=>toast('🔊 voice');u.onerror=e=>toast('voice error: '+e.error);
-  const v=ss.getVoices().find(v=>v.lang&&v.lang.replace('_','-').startsWith(u.lang));if(v)u.voice=v;ss.speak(u);setTimeout(()=>{if(!ss.speaking)toast('voice did not start')},1500)}catch(e){toast('no voice: '+e.name)}
+  const ss=window.speechSynthesis;if(!ss){toast('no voice engine');return}
+  try{
+    if(ss.speaking)ss.cancel();
+    ss.resume();
+    const u=new SpeechSynthesisUtterance(text);u.lang=lang||'en-US';u.rate=.9;u.volume=1;
+    u.onstart=()=>toast('🔊 voice');u.onerror=e=>toast('voice error: '+e.error);
+    ss.speak(u);
+    setTimeout(()=>{if(!ss.speaking&&!u._s)toast('voice did not start')},1500);u.addEventListener('start',()=>u._s=1);
+  }catch(e){toast('no voice: '+e.name)}
 }
-/* must start sound inside the tap itself: iPhone blocks audio started after a network wait */
 /* one reusable player: iPhone unlocks an element once, on the first tap */
 const player=document.createElement('audio');player.setAttribute('playsinline','');player.preload='auto';document.body.appendChild(player);
 let primed=false;
 addEventListener('pointerdown',()=>{if(primed)return;primed=true;
-  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
-  try{player.muted=true;player.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=player.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
 },{capture:true});
+const audios={};
+function audioFor(url){if(!audios[url]){const a=new Audio();a.preload='auto';a.setAttribute('playsinline','');a.src=url;audios[url]=a}return audios[url]}
 function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',2500)}
 function say(w,accent){
   toast('tap: '+w.word);
@@ -228,7 +234,7 @@ function say(w,accent){
   const url=d?(accent==='uk'?d.ukA:accent==='us'?d.usA:(d.usA||d.ukA)):'';
   if(!d)lookup(w);
   if(url&&!w.word.includes(' ')){
-    try{player.muted=false;player.src=url;const p=player.play();
+    try{const el=audioFor(url);el.currentTime=0;const p=el.play();
       if(p&&p.then)p.then(()=>toast('🔊 dictionary')).catch(err=>{toast('dictionary audio blocked: '+(err&&err.name)+' → voice');speak(w.word,lang)});return}catch(e){toast('audio error: '+e.name)}
   }
   speak(w.word,lang);
@@ -295,7 +301,7 @@ function layout(){
     el.style.transform=`translateY(${-14*k}px) scale(${1-.05*k})`;});
   /* load pictures and dictionary data only for the cards near the top: keeps within the Unsplash hourly limit */
   for(let i=pos;i<Math.min(pos+3,set.length);i++){if(loaded[i])continue;loaded[i]=1;const w=words.find(x=>x.id===set[i]);if(!w)continue;showPic(w,i);
-    lookup(w).then(d=>{const x=$('#deck').querySelector(`.slide[data-i="${i}"] .ipa`);if(x)x.textContent='/'+ipa(w,d,'us')+'/'})}
+    lookup(w).then(d=>{if(d&&(d.usA||d.ukA)&&!w.word.includes(' '))audioFor(d.usA||d.ukA);const x=$('#deck').querySelector(`.slide[data-i="${i}"] .ipa`);if(x)x.textContent='/'+ipa(w,d,'us')+'/'})}
 }
 function startTrain(){
   const due=dueList();practice=!due.length;
